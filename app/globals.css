@@ -204,6 +204,9 @@
   }
   html {
     @apply bg-background font-sans;
+    /* Reserve scrollbar space so the masonry width can't toggle with it and
+       re-trigger its own layout (scrollbar on → narrower → relayout → off …). */
+    scrollbar-gutter: stable;
   }
   body {
     @apply min-h-svh bg-background text-foreground;
