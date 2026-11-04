@@ -19,7 +19,7 @@ export function PageHeader({
       )}
     >
       <div className="min-w-0">
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+        <h1 className="text-[28px] leading-9 font-medium">{title}</h1>
         {description ? (
           <p className="mt-1 text-sm text-text-muted">{description}</p>
         ) : null}

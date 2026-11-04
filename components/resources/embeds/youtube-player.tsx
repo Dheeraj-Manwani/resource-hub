@@ -145,7 +145,7 @@ export function YoutubePlayer({
             className="absolute inset-0 h-full w-full"
           />
           <span className="absolute inset-0 bg-black/20 transition-colors group-hover/play:bg-black/10" />
-          <span className="relative flex size-14 items-center justify-center rounded-full bg-black/70 text-white ring-1 ring-white/20 backdrop-blur transition-all group-hover/play:scale-105 group-hover/play:bg-brand group-hover/play:text-brand-fg group-hover/play:shadow-glow">
+          <span className="relative flex size-14 items-center justify-center rounded-full bg-black/70 text-white ring-1 ring-white/20 backdrop-blur transition-colors group-hover/play:bg-brand group-hover/play:text-brand-fg">
             <PlayIcon className="ml-0.5 size-6 fill-current" />
           </span>
           {durationSeconds ? (

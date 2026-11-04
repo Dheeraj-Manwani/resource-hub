@@ -369,9 +369,9 @@ export function FilePreview({
               onOpen={onOpenImage ? () => onOpenImage(resource.id) : undefined}
             />
           ) : (
-            <div className="flex min-h-64 flex-col items-center justify-center gap-5 bg-gradient-to-b from-brand/10 to-surface p-8">
-              <div className="flex size-24 items-center justify-center rounded-full border border-brand/20 bg-brand/10">
-                <Music2Icon className="size-10 text-brand" />
+            <div className="flex min-h-64 flex-col items-center justify-center gap-5 bg-surface p-8">
+              <div className="flex size-24 items-center justify-center rounded-full border border-border bg-surface-raised">
+                <Music2Icon className="size-10 text-text-muted" />
               </div>
               <p className="text-center font-medium">
                 {displayTitle(resource)}

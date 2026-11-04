@@ -48,6 +48,10 @@ const ProjectSidebarContext = createContext<{
   isCollapsed: (id: string) => boolean
   toggle: (id: string) => void
   toggleMore: (parentId: string | null) => void
+  /** Ids of projects that have at least one child (collapsible rows). */
+  parentIds: ReadonlySet<string>
+  collapseAll: () => void
+  expandAll: () => void
 } | null>(null)
 
 export function useProjectSidebarLayout() {
@@ -76,7 +80,8 @@ export function ProjectDndProvider({
   children: React.ReactNode
 }) {
   const { data: flat = [] } = useProjectTree()
-  const { isCollapsed, toggle } = useCollapsedProjects()
+  const { isCollapsed, toggle, collapseAll, expandAll } =
+    useCollapsedProjects()
   const { data: settings } = useSettings()
   const [expandedMore, setExpandedMore] = useState<Set<string | null>>(
     new Set()
@@ -110,6 +115,15 @@ export function ProjectDndProvider({
         expandedMore
       ),
     [flat, settings?.pinnedProjectIds, isCollapsed, expandedMore]
+  )
+  const parentIds = useMemo(
+    () =>
+      new Set(
+        flat.flatMap((project) =>
+          project.parentId ? [project.parentId] : []
+        )
+      ),
+    [flat]
   )
   const visibleItems = rows.flatMap((row) =>
     row.type === "project" ? [row.node] : []
@@ -193,7 +207,15 @@ export function ProjectDndProvider({
       onDragCancel={() => setActive(null)}
     >
       <ProjectSidebarContext.Provider
-        value={{ rows, isCollapsed, toggle, toggleMore }}
+        value={{
+          rows,
+          isCollapsed,
+          toggle,
+          toggleMore,
+          parentIds,
+          collapseAll: () => collapseAll(parentIds),
+          expandAll,
+        }}
       >
         <ProjectDndStateContext.Provider
           value={active ? { activeId: active.id, type: active.type } : null}

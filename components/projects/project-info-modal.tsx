@@ -145,25 +145,25 @@ export function ProjectInfoModal({
                   </Button>
                 </div>
                 <DialogDescription className="mt-1 whitespace-pre-wrap">
-                  {project.description || "No description yet."}
+                  {project.description || "No description yet"}
                 </DialogDescription>
               </div>
             </div>
             <div className="grid grid-cols-3 gap-2 rounded-lg border border-border bg-surface p-3 text-center">
               <div>
-                <p className="text-lg font-semibold tabular-nums">
+                <p className="text-lg font-medium tabular-nums">
                   {project.directCount}
                 </p>
                 <p className="text-xs text-subtle">Resources</p>
               </div>
               <div>
-                <p className="text-lg font-semibold tabular-nums">
+                <p className="text-lg font-medium tabular-nums">
                   {progress?.total ?? 0}
                 </p>
                 <p className="text-xs text-subtle">Tasks</p>
               </div>
               <div>
-                <p className="text-lg font-semibold tabular-nums">
+                <p className="text-lg font-medium tabular-nums">
                   {subProjectCount}
                 </p>
                 <p className="text-xs text-subtle">Sub-projects</p>

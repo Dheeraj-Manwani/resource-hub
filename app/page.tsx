@@ -29,7 +29,7 @@ export default async function LandingPage(props: PageProps<"/">) {
       />
       <div className="relative flex w-full max-w-sm flex-col items-center text-center">
         <LogoMark className="size-12" />
-        <h1 className="mt-6 text-3xl font-semibold tracking-tight">
+        <h1 className="mt-6 text-3xl font-medium">
           Resource Hub
         </h1>
         <p className="mt-3 text-balance text-text-muted">

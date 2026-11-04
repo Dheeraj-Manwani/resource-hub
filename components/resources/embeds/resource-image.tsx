@@ -67,7 +67,7 @@ export function ResourceImage({
       {failed ? (
         <div
           className={cn(
-            "flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,rgb(255_106_0/0.12),transparent_60%)]",
+            "flex h-full w-full items-center justify-center",
             placeholderClassName
           )}
         >

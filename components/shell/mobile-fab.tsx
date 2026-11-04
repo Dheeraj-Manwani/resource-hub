@@ -30,7 +30,7 @@ export function MobileFab() {
             <Button
               data-tour="tour-add-menu"
               size="icon-lg"
-              className="size-14 rounded-full shadow-glow"
+              className="size-14 rounded-full shadow-popover"
               aria-label="Add"
             />
           }

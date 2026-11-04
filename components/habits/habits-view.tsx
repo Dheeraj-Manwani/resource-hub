@@ -119,7 +119,7 @@ function Ring({
           strokeLinecap="round"
           strokeDasharray={170}
           strokeDashoffset={170 * (1 - fraction)}
-          className="transition-all duration-500 motion-reduce:transition-none"
+          className="transition-[stroke-dashoffset] duration-500 motion-reduce:transition-none"
         />
       </svg>
       {fraction === 1 ? (
@@ -861,8 +861,8 @@ export function HabitDetails({
         {!logs.length && (
           <p className="py-4 text-sm text-text-muted">
             {dayOnly
-              ? "No entries on this day."
-              : "No entries in this month yet."}
+              ? "No entries on this day"
+              : "No entries in this month yet"}
           </p>
         )}
         <div className="space-y-2">
@@ -980,7 +980,7 @@ export function LogDialog({
           : kind === "skip"
             ? "Skipped — your earlier effort stays saved"
             : result.completed
-              ? `${habit.name}: goal met!`
+              ? `${habit.name}: goal met`
               : config.goalType === "done"
                 ? "Done. A small step worth keeping."
                 : `${parsed.data.amount} ${unit(habit, date)} added — ${Math.round(Math.max(config.target - total, 0) * 1000) / 1000} to go`

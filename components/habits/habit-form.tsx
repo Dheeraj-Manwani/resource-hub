@@ -252,7 +252,7 @@ export function HabitForm({
       >
         <DialogHeader className="shrink-0 gap-1 border-b border-border px-5 py-4 pr-10 sm:px-6">
           <div className="flex items-center gap-1.5">
-            <DialogTitle className="text-lg font-semibold">
+            <DialogTitle className="text-lg font-medium">
               {habit ? "Edit habit" : "New habit"}
             </DialogTitle>
             <HabitHelp
@@ -675,7 +675,7 @@ export function HabitForm({
                     ? preview
                         .map((date) => readableDate(date, today))
                         .join(" · ")
-                    : "No upcoming dates within this schedule."}
+                    : "No upcoming dates within this schedule"}
               </p>
               {habit && (
                 <p className="mt-2 text-xs">

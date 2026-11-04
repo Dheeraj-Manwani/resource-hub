@@ -130,7 +130,7 @@ export function TokenSettings({ appUrl }: { appUrl: string }) {
           ))}
         </ul>
       ) : (
-        <p className="text-subtle">No tokens yet.</p>
+        <p className="text-subtle">No tokens yet</p>
       )}
     </div>
   )

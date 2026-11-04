@@ -437,7 +437,7 @@ export function SlashMenu({
           tabIndex={-1}
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => run(i)}
-          className={`block w-full rounded px-2 py-1.5 text-left text-sm ${selected === i ? "bg-brand-soft text-brand" : "hover:bg-muted"}`}
+          className={`block w-full rounded px-2 py-1.5 text-left text-sm ${selected === i ? "bg-accent text-foreground" : "hover:bg-muted"}`}
         >
           {choice.label}
         </button>

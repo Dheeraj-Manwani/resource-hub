@@ -99,7 +99,7 @@ export function FocusView({
         <div className="flex items-start justify-between gap-3 pr-8">
           <div className="min-w-0 space-y-1.5">
             <TypeBadge type={resource.type} />
-            <h2 className="text-xl font-semibold tracking-tight">
+            <h2 className="text-xl font-medium">
               {displayTitle(resource)}
             </h2>
             <MetaLine resource={resource} />

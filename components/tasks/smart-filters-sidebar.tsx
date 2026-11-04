@@ -35,8 +35,8 @@ export function TasksSmartFiltersSection() {
 
   return (
     <div className="mt-6 px-2">
-      <div className="px-3 pb-1">
-        <span className="text-[11px] font-medium tracking-wider text-subtle uppercase">
+      <div className="px-3 pb-2">
+        <span className="text-xs font-medium text-subtle">
           Smart filters
         </span>
       </div>
@@ -49,11 +49,11 @@ export function TasksSmartFiltersSection() {
               <Link
                 href={`/tasks?smartFilter=${key}`}
                 className={cn(
-                  "flex h-8 items-center gap-2 rounded-lg px-3 text-sm text-text-muted hover:bg-white/[0.04] hover:text-foreground",
-                  active && "bg-brand-soft text-foreground"
+                  "flex h-10 items-center gap-3 rounded-lg px-3 md:h-8 text-sm text-text-muted transition-colors hover:bg-white/[0.04] hover:text-foreground",
+                  active && "bg-surface-raised text-foreground"
                 )}
               >
-                <Icon className={cn("size-3.5 shrink-0", active ? "text-brand" : "text-subtle")} />
+                <Icon className={cn("size-4 shrink-0", active ? "text-foreground" : "text-subtle")} />
                 <span className="min-w-0 flex-1 truncate">{label}</span>
                 {count ? (
                   <span className="shrink-0 text-xs text-subtle tabular-nums">{count}</span>

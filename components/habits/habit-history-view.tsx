@@ -80,7 +80,7 @@ function Stat({
   return (
     <div className="min-w-0 rounded-xl border bg-card p-4">
       <p className="text-xs text-text-muted">{label}</p>
-      <p className="mt-2 text-2xl font-semibold break-words tabular-nums">
+      <p className="mt-2 text-2xl font-medium break-words tabular-nums">
         {value}
       </p>
       {detail && <p className="mt-1 text-xs text-text-muted">{detail}</p>}
@@ -120,7 +120,7 @@ function Heatmap({
         className="flex gap-2"
         style={{ minWidth: (dates.length / 7) * 34 + 32 }}
       >
-        <div className="grid shrink-0 grid-rows-7 gap-1 text-[10px] text-text-muted">
+        <div className="grid shrink-0 grid-rows-7 gap-1 text-[11px] text-text-muted">
           {weekDates("2026-01-05", weekStart).map((date) => (
             <span className="flex h-8 items-center" key={date}>
               {new Intl.DateTimeFormat("en", {
@@ -238,7 +238,7 @@ function ConsistencyChart({
         {weeks.map((week) => (
           <button
             key={week.start}
-            className="min-h-11 rounded-md px-1 text-left text-[10px] text-text-muted hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+            className="min-h-11 rounded-md px-1 text-left text-[11px] text-text-muted hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
             aria-label={`Consistency week ${week.start}: ${week.completed} of ${week.eligible} goals; ${week.rate === null ? "no eligible goals" : `${week.rate}%`}`}
             onClick={() => onWeek(week.start)}
           >
@@ -443,7 +443,7 @@ export function HabitHistoryView({
         <>
           <section aria-label="Your work so far" className="space-y-3">
             <div>
-              <h2 className="text-xl font-semibold">Your work so far</h2>
+              <h2 className="text-xl font-medium">Your work so far</h2>
               <p className="mt-1 text-sm text-text-muted">
                 Real effort, kept over time. All-time totals for{" "}
                 {selectedId
@@ -595,7 +595,7 @@ export function HabitHistoryView({
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
                       <button
-                        className="min-h-11 text-left text-base font-semibold break-words"
+                        className="min-h-11 text-left text-base font-medium break-words"
                         onClick={() => onSelect(h.id)}
                       >
                         {h.icon} {h.name}
@@ -614,7 +614,7 @@ export function HabitHistoryView({
                     </div>
                     <div className="flex gap-5 text-sm">
                       <p>
-                        <span className="block text-xl font-semibold">
+                        <span className="block text-xl font-medium">
                           {h.summary.currentStreak}
                         </span>
                         <span className="text-xs text-text-muted">
@@ -622,7 +622,7 @@ export function HabitHistoryView({
                         </span>
                       </p>
                       <p>
-                        <span className="block text-xl font-semibold">
+                        <span className="block text-xl font-medium">
                           {h.summary.bestStreak}
                         </span>
                         <span className="text-xs text-text-muted">

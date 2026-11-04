@@ -25,7 +25,7 @@ export function CaptureSettings({ appUrl }: { appUrl: string }) {
           ref={linkRef}
           onClick={(e) => e.preventDefault()}
           draggable
-          className="inline-flex h-9 cursor-grab items-center gap-2 rounded-lg bg-brand px-3 font-medium text-brand-fg shadow-glow active:cursor-grabbing"
+          className="inline-flex h-9 cursor-grab items-center gap-2 rounded-lg bg-brand px-3 font-medium text-brand-fg active:cursor-grabbing"
         >
           <BookmarkIcon className="size-4" />
           Save resource

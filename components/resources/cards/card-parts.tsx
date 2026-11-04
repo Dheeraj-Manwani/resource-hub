@@ -16,7 +16,7 @@ import type { ProjectChipDto, ResourceDto, TagDto } from "@/lib/resources/dto"
 import { displayTitle, hostname } from "@/lib/resources/dto"
 import { cn } from "@/lib/utils"
 
-import { TypeIcon } from "../type-icon"
+import { TypeDot } from "../type-icon"
 
 export function Favicon({
   src,
@@ -26,7 +26,7 @@ export function Favicon({
   type: ResourceDto["type"]
 }) {
   const [failed, setFailed] = useState(false)
-  if (!src || failed) return <TypeIcon type={type} />
+  if (!src || failed) return <TypeDot type={type} className="mx-1" />
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img

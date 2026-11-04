@@ -200,7 +200,7 @@ export function HabitTimerProvider({
               returning: result.reward?.returning ?? false,
             })
             showToast(
-              result.completed ? `${timer.name}: goal met!` : "Session saved",
+              result.completed ? `${timer.name}: goal met` : "Session saved",
               {
                 description: isTimeGoal(timer.goal)
                   ? "Your working time is now recorded."

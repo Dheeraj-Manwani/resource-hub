@@ -29,7 +29,7 @@ function Section({
 }) {
   return (
     <div>
-      <h3 className="mb-1.5 px-1 text-xs font-medium tracking-wide text-subtle uppercase">
+      <h3 className="mb-1.5 px-1 text-xs font-medium text-subtle">
         {title}{" "}
         <span className="font-normal text-subtle/70">{items.length}</span>
       </h3>
@@ -60,7 +60,7 @@ function Section({
           ))}
         </ul>
       ) : !query.isPending && !query.isError ? (
-        <p className="px-1 text-xs text-subtle">Nothing here.</p>
+        <p className="px-1 text-xs text-subtle">Nothing here</p>
       ) : null}
       {query.hasNextPage ? (
         <Button

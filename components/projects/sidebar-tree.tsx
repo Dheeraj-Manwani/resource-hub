@@ -10,6 +10,8 @@ import {
 import { CSS } from "@dnd-kit/utilities"
 import {
   ChevronRightIcon,
+  ChevronsDownUpIcon,
+  ChevronsUpDownIcon,
   FolderIcon,
   FolderPlusIcon,
   SlidersHorizontalIcon,
@@ -71,8 +73,8 @@ function InlineCreateRow({
 
   return (
     <div
-      style={{ paddingLeft: `${depth * 16 + 8}px` }}
-      className="flex h-8 items-center gap-2 pr-2"
+      style={{ paddingLeft: `${depth * 16 + 32}px` }}
+      className="flex h-10 items-center gap-2 pr-2 md:h-8"
     >
       <FolderIcon className="size-3.5 shrink-0 text-subtle" />
       <Input
@@ -195,10 +197,10 @@ function ProjectRowView({
             tabIndex={focused ? 0 : -1}
             onFocus={onFocus}
             onKeyDown={(e) => onKeyNav(e, node)}
-            style={{ paddingLeft: `${node.depth * 16 + 4}px` }}
+            style={{ paddingLeft: `${node.depth * 16 + 12}px` }}
             className={cn(
-              "group/row relative flex h-8 items-center gap-1 rounded-lg pr-1 text-sm text-text-muted transition-colors outline-none hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-brand/40",
-              active && "bg-brand-soft text-foreground",
+              "group/row relative flex h-10 items-center gap-1 md:h-8 rounded-lg pr-1 text-sm text-text-muted transition-colors outline-none hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-brand/40",
+              active && "bg-surface-raised text-foreground",
               drag?.isDropTarget && "bg-brand-soft/70 ring-1 ring-brand/50",
               drag?.isDragging && "opacity-40",
               node.archivedAt && "opacity-50"
@@ -296,7 +298,24 @@ function StaticProjectRow(props: RowProps) {
 export function ProjectsSidebarSection({ draggable }: { draggable: boolean }) {
   const projectsQuery = useProjectTree()
   const { data: flat = [], isPending } = projectsQuery
-  const { rows, isCollapsed, toggle, toggleMore } = useProjectSidebarLayout()
+  const {
+    rows,
+    isCollapsed,
+    toggle,
+    toggleMore,
+    parentIds,
+    collapseAll,
+    expandAll,
+  } = useProjectSidebarLayout()
+  // Judge by what's on screen: a nested folder that is expanded but hidden
+  // under a collapsed ancestor shouldn't keep the button on "Collapse all".
+  const anyExpanded = rows.some(
+    (row) =>
+      row.type === "project" &&
+      row.node.children.length > 0 &&
+      !isCollapsed(row.node.id)
+  )
+  const treeToggleLabel = anyExpanded ? "Collapse all" : "Expand all"
   const settingsQuery = useSettings()
   const { data: settings } = settingsQuery
   const [managing, setManaging] = useState(false)
@@ -375,8 +394,8 @@ export function ProjectsSidebarSection({ draggable }: { draggable: boolean }) {
             aria-expanded={row.expanded}
             aria-label={`More projects (${row.count})${row.parentId ? ` in ${flat.find((project) => project.id === row.parentId)?.name}` : ""}`}
             onClick={() => toggleMore(row.parentId)}
-            style={{ paddingLeft: `${row.depth * 16 + 8}px` }}
-            className="flex h-8 w-full items-center gap-2 rounded-lg pr-2 text-left text-xs text-subtle hover:bg-white/[0.04] hover:text-foreground"
+            style={{ paddingLeft: `${row.depth * 16 + 12}px` }}
+            className="flex h-10 w-full items-center gap-2 rounded-lg pr-2 md:h-8 text-left text-xs text-subtle hover:bg-white/[0.04] hover:text-foreground"
           >
             <ChevronRightIcon
               className={cn(
@@ -394,11 +413,32 @@ export function ProjectsSidebarSection({ draggable }: { draggable: boolean }) {
 
   return (
     <div data-tour="tour-projects" className="mt-6 px-2">
-      <div className="flex items-center justify-between px-3 pb-1">
-        <span className="text-[11px] font-medium tracking-wider text-subtle uppercase">
+      <div className="flex items-center justify-between pr-1 pb-2 pl-3">
+        <span className="text-xs font-medium text-subtle">
           Projects
         </span>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5">
+          {parentIds.size ? (
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <button
+                    type="button"
+                    aria-label={treeToggleLabel}
+                    onClick={() => (anyExpanded ? collapseAll() : expandAll())}
+                    className="flex size-6 items-center justify-center rounded-md text-subtle transition-colors hover:bg-white/10 hover:text-foreground"
+                  />
+                }
+              >
+                {anyExpanded ? (
+                  <ChevronsDownUpIcon className="size-3.5" />
+                ) : (
+                  <ChevronsUpDownIcon className="size-3.5" />
+                )}
+              </TooltipTrigger>
+              <TooltipContent>{treeToggleLabel}</TooltipContent>
+            </Tooltip>
+          ) : null}
           <Tooltip>
             <TooltipTrigger
               render={
@@ -407,7 +447,7 @@ export function ProjectsSidebarSection({ draggable }: { draggable: boolean }) {
                   aria-label="Manage sidebar"
                   disabled={!settings}
                   onClick={() => setManaging(true)}
-                  className="flex size-5 items-center justify-center rounded text-subtle hover:bg-white/10 hover:text-foreground disabled:opacity-50"
+                  className="flex size-6 items-center justify-center rounded-md text-subtle transition-colors hover:bg-white/10 hover:text-foreground disabled:opacity-50"
                 />
               }
             >
@@ -422,7 +462,7 @@ export function ProjectsSidebarSection({ draggable }: { draggable: boolean }) {
                   type="button"
                   aria-label="New project"
                   onClick={() => setCreating({ parentId: null })}
-                  className="flex size-5 items-center justify-center rounded text-subtle hover:bg-white/10 hover:text-foreground"
+                  className="flex size-6 items-center justify-center rounded-md text-subtle transition-colors hover:bg-white/10 hover:text-foreground"
                 />
               }
             >

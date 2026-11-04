@@ -145,7 +145,7 @@ function ToolbarButton({
       aria-label={label}
       aria-pressed={active}
       onClick={onClick}
-      className={cn(active && "bg-brand-soft text-brand")}
+      className={cn(active && "bg-accent text-foreground")}
     >
       {children}
     </Button>

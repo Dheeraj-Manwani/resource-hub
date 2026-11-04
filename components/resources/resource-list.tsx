@@ -80,7 +80,7 @@ export function ResourceList({
                   }
                 }}
                 className={cn(
-                  "absolute inset-x-0 flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-white/[0.03] focus-visible:bg-brand-soft focus-visible:outline-none",
+                  "absolute inset-x-0 flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-white/[0.03] focus-visible:bg-accent focus-visible:outline-none",
                   row.index > 0 && "border-t border-border"
                 )}
                 style={{

@@ -650,7 +650,7 @@ export function CalendarView({
                   ? ""
                   : calendarQuery.isError && !calendarQuery.data
                     ? "Events unavailable. Retry above."
-                    : "No events in this range."
+                    : "No events in this range"
               }
               dayMaxEvents
               events={events}
@@ -681,12 +681,12 @@ export function CalendarView({
                         </span>
                         <span className="truncate">{occ.title}</span>
                         {occ.time && (
-                          <span className="ml-auto shrink-0 text-[10px]">
+                          <span className="ml-auto shrink-0 text-[11px]">
                             {occ.time}
                           </span>
                         )}
                       </span>
-                      <span className="truncate text-[10px] opacity-80">
+                      <span className="truncate text-[11px] opacity-80">
                         {occ.minutes}m planned
                         {occ.recordedMinutes > 0
                           ? ` · ${occ.recordedMinutes}m recorded`

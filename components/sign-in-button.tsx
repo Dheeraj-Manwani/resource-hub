@@ -59,7 +59,7 @@ export function SignInButton({
       size="lg"
       onClick={onClick}
       loading={pending}
-      className={cn("h-11 gap-2 text-[15px] hover:shadow-glow", className)}
+      className={cn("h-11 gap-2 text-[15px]", className)}
     >
       <GoogleIcon />
       Continue with Google

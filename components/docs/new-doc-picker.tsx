@@ -60,7 +60,7 @@ export function NewDocPicker({
             <FilesIcon aria-hidden="true" className="size-5" />
           </div>
           <div className="space-y-2">
-            <DialogTitle className="text-xl font-semibold tracking-tight">
+            <DialogTitle className="text-xl font-medium">
               New doc
             </DialogTitle>
             <DialogDescription>
@@ -70,7 +70,7 @@ export function NewDocPicker({
         </DialogHeader>
 
         <div className="px-5 pb-6 sm:px-6">
-          <p className="mb-3 text-[11px] font-medium tracking-wider text-subtle uppercase">
+          <p className="mb-3 text-xs font-medium text-subtle">
             Start from scratch
           </p>
           <div className="grid gap-3 sm:grid-cols-3">
@@ -81,7 +81,7 @@ export function NewDocPicker({
                   type="button"
                   aria-label={label}
                   onClick={() => onChoose(kind)}
-                  className="group relative flex items-center gap-4 rounded-xl border border-border-strong/70 bg-surface p-4 text-left transition-[background-color,border-color,box-shadow,transform] outline-none hover:border-brand/50 hover:bg-surface-raised hover:shadow-card focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/40 motion-safe:hover:-translate-y-0.5 sm:min-h-44 sm:flex-col sm:items-start sm:gap-5"
+                  className="group relative flex items-center gap-4 rounded-xl border border-border-strong/70 bg-surface p-4 text-left transition-[background-color,border-color,box-shadow] outline-none hover:border-brand/50 hover:bg-surface-raised hover:shadow-card focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/40 sm:min-h-44 sm:flex-col sm:items-start sm:gap-5"
                 >
                   <span
                     className={`flex size-11 shrink-0 items-center justify-center rounded-xl ring-1 ${accent}`}
@@ -89,7 +89,7 @@ export function NewDocPicker({
                     <Icon aria-hidden="true" className="size-5" />
                   </span>
                   <span className="min-w-0 flex-1 space-y-1.5">
-                    <span className="block font-semibold text-foreground">
+                    <span className="block font-medium text-foreground">
                       {title}
                     </span>
                     <span className="block text-xs leading-relaxed text-text-muted">
@@ -107,7 +107,7 @@ export function NewDocPicker({
         </div>
 
         <div className="border-t bg-surface/50 px-5 py-5 sm:px-6">
-          <p className="mb-3 text-[11px] font-medium tracking-wider text-subtle uppercase">
+          <p className="mb-3 text-xs font-medium text-subtle">
             Start with a template
           </p>
           <button
@@ -120,7 +120,7 @@ export function NewDocPicker({
               <BriefcaseBusinessIcon aria-hidden="true" className="size-5" />
             </span>
             <span className="min-w-0 flex-1 space-y-1.5">
-              <span className="block font-semibold text-foreground">
+              <span className="block font-medium text-foreground">
                 Job tracker
               </span>
               <span className="block text-xs leading-relaxed text-text-muted">

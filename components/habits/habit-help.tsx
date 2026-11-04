@@ -82,7 +82,7 @@ export function HabitHelp({
         {onChooseTemplate ? (
           <section aria-label="Habit templates" className="space-y-3">
             <div>
-              <h3 className="text-sm font-semibold">Try a template</h3>
+              <h3 className="text-sm font-medium">Try a template</h3>
               <p className="mt-1 text-xs text-text-muted">
                 Choose one to fill your form. It replaces the current fields;
                 adjust anything before creating your habit.

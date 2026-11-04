@@ -105,7 +105,7 @@ function Field({
     <div className="space-y-1.5">
       <Label
         htmlFor={htmlFor}
-        className="text-xs font-medium tracking-wide text-subtle uppercase"
+        className="text-xs font-medium text-subtle"
       >
         {label}
       </Label>
@@ -644,7 +644,7 @@ function DetailContent({ resource }: { resource: ResourceDto }) {
                 patch: { title: title || null },
               })
             }
-            className="h-auto border-transparent bg-transparent px-0 text-lg font-semibold shadow-none hover:border-border focus-visible:border-border-strong focus-visible:px-2 md:text-lg dark:bg-transparent"
+            className="h-auto border-transparent bg-transparent px-0 text-lg font-medium shadow-none hover:border-border focus-visible:border-border-strong focus-visible:px-2 md:text-lg dark:bg-transparent"
           />
           {resource.metadataStatus === "failed" ? (
             <p className="flex items-center gap-1.5 text-xs text-amber-400">

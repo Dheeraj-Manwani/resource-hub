@@ -168,7 +168,7 @@ export function ProjectSinglePicker({
               name="No project"
               onClick={() => pick(null)}
               right={value === null ? <CheckIcon className="size-3.5" /> : null}
-              className={value === null ? "bg-brand-soft" : undefined}
+              className={value === null ? "bg-accent" : undefined}
             />
           ) : null}
           {filtered.map((o) => (
@@ -179,7 +179,7 @@ export function ProjectSinglePicker({
               name={o.name}
               onClick={() => pick(o.id)}
               right={value === o.id ? <CheckIcon className="size-3.5" /> : null}
-              className={value === o.id ? "bg-brand-soft" : undefined}
+              className={value === o.id ? "bg-accent" : undefined}
             />
           ))}
           <QuickCreate query={query} onCreated={pick} />

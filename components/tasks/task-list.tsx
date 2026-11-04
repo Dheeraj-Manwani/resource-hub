@@ -79,7 +79,7 @@ export function TaskList({
       {groups.map((group) => (
         <div key={group.label || "all"}>
           {group.label ? (
-            <h3 className="mb-1.5 flex items-center gap-2 px-1 text-xs font-medium tracking-wide text-subtle uppercase">
+            <h3 className="mb-1.5 flex items-center gap-2 px-1 text-xs font-medium text-subtle">
               {group.label}
               <span className="font-normal text-subtle/70">{group.items.length}</span>
             </h3>

@@ -123,8 +123,8 @@ export function TaskRow({
             }
           }}
           className={cn(
-            "group flex items-center gap-3 px-3 py-2.5 text-left outline-none focus-visible:bg-brand-soft",
-            selected && "bg-brand-soft",
+            "group flex items-center gap-3 px-3 py-2.5 text-left outline-none focus-visible:bg-accent",
+            selected && "bg-accent",
             className
           )}
         />

@@ -94,7 +94,7 @@ export function QuickNoteCard({
         </span>
         <h3
           title={title}
-          className="line-clamp-2 min-w-0 flex-1 text-[15px] leading-5 font-semibold break-words text-foreground"
+          className="line-clamp-2 min-w-0 flex-1 text-[15px] leading-5 font-medium break-words text-foreground"
         >
           {title}
         </h3>

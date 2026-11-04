@@ -58,7 +58,7 @@ export function TopBar() {
       >
         <SearchIcon className="size-4 shrink-0" />
         <span className="flex-1 truncate text-left">Search everything…</span>
-        <kbd className="hidden rounded border border-border-strong px-1 text-[10px] text-subtle sm:inline">
+        <kbd className="hidden rounded border border-border-strong px-1 text-[11px] text-subtle sm:inline">
           ⌘K
         </kbd>
       </button>
@@ -69,7 +69,7 @@ export function TopBar() {
             render={
               <Button
                 data-tour="tour-add-menu"
-                className="hover:bg-brand-hover hover:shadow-glow"
+                className="hover:bg-brand-hover"
               />
             }
           >

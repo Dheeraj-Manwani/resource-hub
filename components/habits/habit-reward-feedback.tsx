@@ -87,7 +87,7 @@ export function HabitRewardFeedback() {
         </span>
         <div>
           <p className="text-xs text-text-muted">{reward.name}</p>
-          <p className="text-lg font-semibold">
+          <p className="text-lg font-medium">
             {reward.completed
               ? "Goal met. A promise kept."
               : reward.returning

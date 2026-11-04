@@ -95,16 +95,21 @@ const ICONS: Record<ResourceType, React.ComponentType<IconProps>> = {
   file: FileTextIcon,
 }
 
-export const TYPE_COLORS: Record<ResourceType, string> = {
-  youtube: "text-[#ff3d3d]",
-  instagram: "text-[#f0508f]",
-  x: "text-foreground",
-  github: "text-foreground",
-  pinterest: "text-[#ff3b52]",
-  link: "text-sky-400",
-  image: "text-teal-400",
-  note: "text-amber-400",
-  file: "text-violet-400",
+/**
+ * The source signature: one colour per resource type, shown only as a small
+ * dot next to the source name. Icons stay in the muted text colour so colour
+ * means "where this came from" and nothing else.
+ */
+export const TYPE_DOT_COLORS: Record<ResourceType, string> = {
+  youtube: "bg-[#ff4d4d]",
+  instagram: "bg-[#e1509c]",
+  x: "bg-[#a3a3a3]",
+  github: "bg-[#a3a3a3]",
+  pinterest: "bg-[#e60023]",
+  link: "bg-[#38bdf8]",
+  image: "bg-[#2dd4bf]",
+  note: "bg-[#fbbf24]",
+  file: "bg-[#9f93d6]",
 }
 
 export function TypeIcon({
@@ -115,11 +120,29 @@ export function TypeIcon({
   className?: string
 }) {
   const Icon = ICONS[type]
+  return <Icon className={cn("size-3.5 shrink-0 text-subtle", className)} />
+}
+
+export function TypeDot({
+  type,
+  className,
+}: {
+  type: ResourceType
+  className?: string
+}) {
   return (
-    <Icon className={cn("size-3.5 shrink-0", TYPE_COLORS[type], className)} />
+    <span
+      aria-hidden
+      className={cn(
+        "inline-block size-1.5 shrink-0 rounded-full",
+        TYPE_DOT_COLORS[type],
+        className
+      )}
+    />
   )
 }
 
+/** Source label for headers: dot + type name as quiet text, no pill. */
 export function TypeBadge({
   type,
   className,
@@ -130,11 +153,11 @@ export function TypeBadge({
   return (
     <span
       className={cn(
-        "inline-flex h-5 items-center gap-1 rounded-full border border-white/10 bg-black/60 px-1.5 text-[11px] font-medium text-foreground backdrop-blur-sm",
+        "inline-flex h-5 items-center gap-1.5 text-xs text-text-muted",
         className
       )}
     >
-      <TypeIcon type={type} className="size-3" />
+      <TypeDot type={type} />
       {RESOURCE_TYPE_LABELS[type]}
     </span>
   )

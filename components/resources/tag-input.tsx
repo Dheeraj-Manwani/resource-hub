@@ -45,7 +45,7 @@ export function TagInput({
         {value.map((tag) => (
           <span
             key={tag}
-            className="inline-flex h-6 items-center gap-1 rounded-full bg-brand-soft pr-1 pl-2 text-xs text-foreground"
+            className="inline-flex h-6 items-center gap-1 rounded-full bg-accent pr-1 pl-2 text-xs text-foreground"
           >
             #{tag}
             <button

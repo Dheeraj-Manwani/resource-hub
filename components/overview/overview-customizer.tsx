@@ -239,7 +239,7 @@ export function OverviewCustomizer({
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-semibold">Customize overview</h2>
+          <h2 className="text-base font-medium">Customize overview</h2>
           <p className="mt-1 text-sm text-text-muted">
             Choose sections, their order, and options. Preview your changes
             below before saving.

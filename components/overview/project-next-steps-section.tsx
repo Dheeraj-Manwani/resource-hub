@@ -107,7 +107,7 @@ function ProjectRow({
         <p className="py-2 text-xs text-subtle">
           {project.blockedCount
             ? "Resolve blocked tasks to move this project forward."
-            : "No open tasks in this project."}
+            : "No open tasks in this project"}
         </p>
       )}
       <div

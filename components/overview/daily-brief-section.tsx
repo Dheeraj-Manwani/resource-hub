@@ -51,7 +51,7 @@ export function DailyBriefSection({ data, actions }: OverviewSectionProps) {
       className="flex flex-col items-start justify-between gap-4 rounded-xl border border-border bg-card p-5 sm:flex-row sm:items-center"
     >
       <div className="min-w-0">
-        <p className="mb-1 text-xs font-medium tracking-wide text-brand uppercase">
+        <p className="mb-1 text-xs font-medium text-brand">
           Today&apos;s focus
         </p>
         <h2 className="text-base font-medium">{briefTitle}</h2>

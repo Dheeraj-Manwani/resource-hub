@@ -39,5 +39,13 @@ export function useCollapsedProjects() {
 
   const isCollapsed = useCallback((id: string) => collapsed.has(id), [collapsed])
 
-  return { isCollapsed, toggle }
+  /** Collapse every given id (callers pass the ids that have children). */
+  const collapseAll = useCallback(
+    (ids: Iterable<string>) => persist(new Set(ids)),
+    [persist]
+  )
+
+  const expandAll = useCallback(() => persist(new Set()), [persist])
+
+  return { isCollapsed, toggle, collapseAll, expandAll }
 }

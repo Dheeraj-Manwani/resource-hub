@@ -252,7 +252,7 @@ export function AppTour() {
       {padded ? (
         <div
           aria-hidden
-          className="pointer-events-none fixed rounded-xl transition-all duration-200"
+          className="pointer-events-none fixed rounded-xl transition-[top,left,width,height] duration-200 motion-reduce:transition-none"
           style={{
             top: padded.top,
             left: padded.left,
@@ -265,7 +265,7 @@ export function AppTour() {
       {padded ? (
         <div
           aria-hidden
-          className="pointer-events-none fixed rounded-xl ring-2 ring-brand transition-all duration-200"
+          className="pointer-events-none fixed rounded-xl ring-2 ring-brand transition-[top,left,width,height] duration-200 motion-reduce:transition-none"
           style={{
             top: padded.top,
             left: padded.left,
@@ -304,7 +304,7 @@ export function AppTour() {
               <span
                 key={i}
                 className={cn(
-                  "h-1.5 rounded-full transition-all",
+                  "h-1.5 rounded-full transition-[width,background-color]",
                   i === step ? "w-5 bg-brand" : "w-1.5 bg-border-strong"
                 )}
               />

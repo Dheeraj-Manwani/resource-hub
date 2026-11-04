@@ -154,7 +154,7 @@ export function TaskPrioritiesSection({
                 <p className="flex items-center gap-2 text-sm">
                   <CheckCircle2Icon className="size-4 text-subtle" />
                   {horizon === "today"
-                    ? "No actionable tasks due today."
+                    ? "No actionable tasks due today"
                     : "No actionable tasks due in the next 7 days."}
                 </p>
                 {tasks.suggested.length > 0 ? (

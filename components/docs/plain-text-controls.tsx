@@ -171,7 +171,7 @@ export function PlainTextControls({
             size="xs"
             variant="ghost"
             aria-pressed={preferences.wrap}
-            className="aria-pressed:bg-brand-soft aria-pressed:text-brand"
+            className="aria-pressed:bg-accent aria-pressed:text-foreground"
             onClick={() => onChange({ wrap: !preferences.wrap })}
           >
             <WrapTextIcon />
@@ -182,7 +182,7 @@ export function PlainTextControls({
             size="xs"
             variant="ghost"
             aria-pressed={preferences.whitespace}
-            className="aria-pressed:bg-brand-soft aria-pressed:text-brand"
+            className="aria-pressed:bg-accent aria-pressed:text-foreground"
             onClick={() => onChange({ whitespace: !preferences.whitespace })}
           >
             <PilcrowIcon />

@@ -45,9 +45,9 @@ export function SidebarContent({
                     aria-current={active ? "page" : undefined}
                     data-tour={`tour-nav-${href.slice(1)}`}
                     className={cn(
-                      "group relative flex h-9 items-center gap-3 rounded-lg px-3 text-sm text-text-muted transition-colors hover:bg-white/[0.04] hover:text-foreground",
+                      "group relative flex h-10 items-center md:h-8 gap-3 rounded-lg px-3 text-sm text-text-muted transition-colors hover:bg-white/[0.04] hover:text-foreground",
                       active &&
-                        "bg-brand-soft text-foreground hover:bg-brand-soft"
+                        "bg-surface-raised text-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] hover:bg-surface-raised"
                     )}
                   >
                     {active ? (
@@ -60,7 +60,7 @@ export function SidebarContent({
                       className={cn(
                         "size-4",
                         active
-                          ? "text-brand"
+                          ? "text-foreground"
                           : "text-subtle group-hover:text-text-muted"
                       )}
                     />
@@ -86,8 +86,8 @@ export function SidebarContent({
             onClick={onNavigate}
             aria-current={isActive("/trash") ? "page" : undefined}
             className={cn(
-              "flex h-9 items-center gap-3 rounded-lg px-3 text-sm text-text-muted hover:bg-white/[0.04] hover:text-foreground",
-              isActive("/trash") && "bg-brand-soft text-foreground"
+              "flex h-10 items-center gap-3 rounded-lg px-3 md:h-8 text-sm text-text-muted transition-colors hover:bg-white/[0.04] hover:text-foreground",
+              isActive("/trash") && "bg-surface-raised text-foreground"
             )}
           >
             <Trash2Icon className="size-4 text-subtle" />
@@ -98,8 +98,8 @@ export function SidebarContent({
             onClick={onNavigate}
             aria-current={isActive("/settings") ? "page" : undefined}
             className={cn(
-              "flex h-9 items-center gap-3 rounded-lg px-3 text-sm text-text-muted hover:bg-white/[0.04] hover:text-foreground",
-              isActive("/settings") && "bg-brand-soft text-foreground"
+              "flex h-10 items-center gap-3 rounded-lg px-3 md:h-8 text-sm text-text-muted transition-colors hover:bg-white/[0.04] hover:text-foreground",
+              isActive("/settings") && "bg-surface-raised text-foreground"
             )}
           >
             <SettingsIcon className="size-4 text-subtle" />

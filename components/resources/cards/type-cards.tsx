@@ -239,9 +239,9 @@ export function FileCardBody({ resource }: { resource: ResourceDto }) {
         />
       ) : null}
       <div className="flex items-center gap-3">
-        <div className="relative flex h-12 w-10 shrink-0 items-center justify-center rounded-md bg-violet-500/15 text-violet-300">
+        <div className="relative flex h-12 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-surface-raised text-subtle">
           <FileTextIcon className="size-5" />
-          <span className="absolute -bottom-1.5 rounded bg-violet-500 px-1 text-[9px] font-bold text-white">
+          <span className="absolute -bottom-1.5 rounded border border-border bg-card px-1 font-mono text-[11px] leading-4 text-text-muted">
             {ext}
           </span>
         </div>

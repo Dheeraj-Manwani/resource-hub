@@ -86,7 +86,7 @@ function ColorSwatch({ tag }: { tag: TagWithCounts }) {
               onClick={() => setColor.mutate({ id: tag.id, color: c })}
               style={{ backgroundColor: c }}
               className={cn(
-                "size-5 rounded-full ring-1 ring-black/20 transition-transform hover:scale-110",
+                "size-5 rounded-full ring-1 ring-black/20 transition-shadow hover:ring-2 hover:ring-white/40",
                 tag.color === c && "ring-2 ring-white"
               )}
             />

@@ -144,7 +144,7 @@ function TabCount({
   return (
     <span
       className={cn(
-        "inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[11px] font-semibold tabular-nums transition-colors",
+        "inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[11px] font-medium tabular-nums transition-colors",
         active ? "bg-brand/15 text-brand" : "bg-white/[0.06] text-subtle"
       )}
     >
@@ -225,11 +225,11 @@ export function ProjectPage({
           ) : (
             <span className="size-8 shrink-0" />
           )}
-          <h1 className="min-w-0 truncate text-2xl font-semibold tracking-tight">
+          <h1 className="min-w-0 truncate text-[28px] leading-9 font-medium">
             {project ? (
               project.name
             ) : (
-              <span className="inline-block h-7 w-40 animate-pulse rounded bg-white/5" />
+              <span className="inline-block h-8 w-40 animate-pulse rounded bg-white/5" />
             )}
           </h1>
           <Button

@@ -67,7 +67,7 @@ function Field({
     <div className="space-y-1.5">
       <Label
         htmlFor={htmlFor}
-        className="text-xs font-medium tracking-wide text-subtle uppercase"
+        className="text-xs font-medium text-subtle"
       >
         {label}
       </Label>
@@ -103,7 +103,7 @@ function InlineTitle({
         if (e.key === "Enter") (e.target as HTMLInputElement).blur()
         if (e.key === "Escape") setDraft(value)
       }}
-      className="w-full rounded-md border border-transparent bg-transparent px-0 text-lg font-semibold outline-none hover:border-border focus-visible:border-border-strong focus-visible:px-2"
+      className="w-full rounded-md border border-transparent bg-transparent px-0 text-lg font-medium outline-none hover:border-border focus-visible:border-border-strong focus-visible:px-2"
     />
   )
 }

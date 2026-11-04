@@ -261,7 +261,7 @@ export function ResourcePreviewDialog({
 
             <div className="shrink-0 space-y-1 border-b border-border px-5 py-3">
               <DialogTitle
-                className="truncate text-lg font-semibold"
+                className="truncate text-lg font-medium"
                 title={displayTitle(resource)}
               >
                 {displayTitle(resource)}

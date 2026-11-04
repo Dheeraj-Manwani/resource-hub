@@ -104,7 +104,7 @@ export function OverviewView({
       />
       <header>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs tracking-wide text-subtle uppercase">{date}</p>
+          <p className="text-xs text-subtle">{date}</p>
           <Button
             variant="outline"
             className="min-h-11"
@@ -120,7 +120,7 @@ export function OverviewView({
             <SlidersHorizontalIcon /> Customize overview
           </Button>
         </div>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight">
+        <h1 className="mt-2 text-[28px] leading-9 font-medium">
           Your day, with a clear next step.
         </h1>
         <p

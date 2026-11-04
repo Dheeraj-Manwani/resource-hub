@@ -31,7 +31,6 @@ import {
 } from "./cards/type-cards"
 import { ResourceContextMenu } from "./resource-context-menu"
 import { ResourceChecklistCheckbox } from "./resource-checklist"
-import { TypeBadge } from "./type-icon"
 
 type CardProps = {
   resource: ResourceDto
@@ -117,7 +116,7 @@ export const ResourceCard = memo(function ResourceCard({
           }}
           {...dragProps}
           className={cn(
-            "group/card relative cursor-pointer overflow-hidden rounded-xl border border-border bg-card shadow-card transition-[border-color,box-shadow,transform] duration-200 ease-out-soft hover:border-brand/40 hover:shadow-[0_0_0_1px_rgb(255_106_0/0.15),0_8px_28px_rgb(0_0_0/0.45)] focus-visible:shadow-glow focus-visible:outline-none",
+            "group/card relative cursor-pointer overflow-hidden rounded-xl border border-border bg-card shadow-card transition-[border-color,box-shadow,transform] duration-200 ease-out-soft hover:border-border-strong focus-visible:shadow-glow focus-visible:outline-none",
             isDragging && "opacity-40",
             selected && "border-brand shadow-glow"
           )}
@@ -166,12 +165,7 @@ export const ResourceCard = memo(function ResourceCard({
             aria-label={selected ? "Deselect" : "Select"}
             className="border-white/40 bg-black/70 backdrop-blur data-checked:border-brand data-checked:bg-brand"
           />
-        ) : (
-          <TypeBadge
-            type={resource.type}
-            className="pointer-events-none opacity-0 transition-opacity group-focus-within/card:opacity-100 group-hover/card:opacity-100"
-          />
-        )}
+        ) : null}
       </div>
       <div
         className={cn(

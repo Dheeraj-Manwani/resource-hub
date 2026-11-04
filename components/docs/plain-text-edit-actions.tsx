@@ -90,7 +90,7 @@ export function PlainTextEditActions({
             }}
           >
             <span>{action.label}</span>
-            <kbd className="text-[10px] text-subtle">{action.shortcut}</kbd>
+            <kbd className="text-[11px] text-subtle">{action.shortcut}</kbd>
           </Button>
         ))}
       </div>

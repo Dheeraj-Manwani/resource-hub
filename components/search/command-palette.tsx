@@ -292,7 +292,7 @@ function PaletteItem({
   return (
     <Command.Item
       onSelect={onSelect}
-      className="flex h-9 cursor-pointer items-center gap-2.5 rounded-lg px-2 text-sm text-foreground outline-none data-[selected=true]:bg-brand-soft"
+      className="flex h-9 cursor-pointer items-center gap-2.5 rounded-lg px-2 text-sm text-foreground outline-none data-[selected=true]:bg-accent"
     >
       {children}
     </Command.Item>

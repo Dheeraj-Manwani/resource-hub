@@ -21,7 +21,7 @@ export function NeedsAttentionSection({
       aria-label="Needs attention"
       className="rounded-xl border border-border bg-card p-5"
     >
-      <h2 className="mb-3 text-base font-semibold">Needs attention</h2>
+      <h2 className="mb-3 text-base font-medium">Needs attention</h2>
       {tasks.blockedCount > 0 && (
         <div className="pb-3">
           <p className="text-sm font-medium">

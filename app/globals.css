@@ -32,7 +32,8 @@
   --brand-hover: #ff7a1a;
   --brand-fg: #0a0a0a;
   --brand-soft: rgb(255 106 0 / 0.12);
-  --glow: 0 0 0 1px var(--brand), 0 0 16px rgb(255 106 0 / 0.35);
+  /* Selection ring: a crisp 1px accent outline, no blurred halo. */
+  --glow: 0 0 0 1px var(--brand);
 
   /* Priority */
   --priority-low: #737373;
@@ -98,14 +99,14 @@
 .document-theme[data-document-theme="light"] {
   color-scheme: light;
   --bg: #ffffff;
-  --bg-sunken: #f8fafc;
+  --bg-sunken: #fafafa;
   --surface: #ffffff;
-  --surface-raised: #f1f5f9;
-  --border-hairline: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --text: #18181b;
-  --text-muted: #475569;
-  --text-subtle: #64748b;
+  --surface-raised: #f4f4f5;
+  --border-hairline: #e5e5e5;
+  --border-strong: #d4d4d4;
+  --text: #171717;
+  --text-muted: #525252;
+  --text-subtle: #737373;
   --brand: #c44900;
   --brand-hover: #a43c00;
   --brand-fg: #ffffff;
@@ -122,7 +123,7 @@
   --secondary-foreground: var(--text);
   --muted: var(--surface-raised);
   --muted-foreground: var(--text-muted);
-  --accent: #e2e8f0;
+  --accent: #e5e5e5;
   --accent-foreground: var(--text);
   --destructive: #dc2626;
   --border: var(--border-hairline);
@@ -131,6 +132,8 @@
 }
 
 @theme inline {
+  /* One curve for every transition (unslop motion pass). */
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   --font-heading: var(--font-sans);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);

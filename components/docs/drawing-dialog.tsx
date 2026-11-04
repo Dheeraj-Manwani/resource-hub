@@ -495,7 +495,7 @@ export function DrawingDialog({
                 </Button>
               ))
             ) : (
-              <p>No earlier versions yet.</p>
+              <p>No earlier versions yet</p>
             )}
           </div>
         </DialogContent>
