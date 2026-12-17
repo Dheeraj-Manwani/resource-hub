@@ -6,6 +6,7 @@ import {
   FolderIcon,
   ListTodoIcon,
   RotateCcwIcon,
+  TerminalIcon,
   Trash2Icon,
 } from "lucide-react"
 import { useState } from "react"
@@ -33,6 +34,7 @@ const SECTIONS: { key: TrashEntityType; label: string }[] = [
   { key: "resource", label: "Resources" },
   { key: "task", label: "Tasks" },
   { key: "project", label: "Projects" },
+  { key: "prompt", label: "Prompts" },
 ]
 
 function Row({ item }: { item: TrashItem }) {
@@ -72,6 +74,8 @@ function Row({ item }: { item: TrashItem }) {
           <TypeIcon type={item.resourceType} />
         ) : item.entityType === "task" ? (
           <ListTodoIcon className="size-3.5 shrink-0 text-subtle" />
+        ) : item.entityType === "prompt" ? (
+          <TerminalIcon className="size-3.5 shrink-0 text-subtle" />
         ) : (
           <FolderIcon className="size-3.5 shrink-0 text-subtle" />
         )}
@@ -128,7 +132,7 @@ export function TrashView() {
     <>
       <PageHeader
         title="Trash"
-        description="Deleted resources, tasks and projects, purged automatically after 30 days."
+        description="Deleted resources, tasks, projects and prompts, purged automatically after 30 days."
         actions={
           items.length ? (
             <Button
@@ -148,7 +152,7 @@ export function TrashView() {
         <EmptyState
           icon={Trash2Icon}
           title="Trash is empty"
-          description="Deleted resources, tasks and projects land here for 30 days before being purged."
+          description="Deleted resources, tasks, projects and prompts land here for 30 days before being purged."
         />
       ) : (
         <div className="space-y-6">

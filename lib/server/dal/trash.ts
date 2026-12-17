@@ -3,12 +3,13 @@ import "server-only"
 import { and, desc, eq, isNotNull, lt } from "drizzle-orm"
 
 import { db } from "@/lib/db"
-import { files, projects, resources, tasks } from "@/lib/db/schema"
+import { files, projects, prompts, resources, tasks } from "@/lib/db/schema"
+import { listTrashedPrompts } from "@/lib/server/dal/prompts"
 import { displayTitle } from "@/lib/resources/dto"
 import type { ResourceType } from "@/lib/resources/types"
 import { deleteObject, isStorageConfigured } from "@/lib/server/r2"
 
-export type TrashEntityType = "resource" | "task" | "project"
+export type TrashEntityType = "resource" | "task" | "project" | "prompt"
 
 export type TrashItem = {
   id: string
@@ -24,7 +25,7 @@ const LIST_LIMIT = 300
  * personal library is small, so each entity's trashed rows are loaded whole
  * (same rationale as the project tree) rather than cursor-paginated. */
 export async function listTrash(userId: string): Promise<TrashItem[]> {
-  const [resourceRows, taskRows, projectRows] = await Promise.all([
+  const [resourceRows, taskRows, projectRows, promptRows] = await Promise.all([
     db
       .select({
         id: resources.id,
@@ -50,6 +51,7 @@ export async function listTrash(userId: string): Promise<TrashItem[]> {
       .where(and(eq(projects.userId, userId), isNotNull(projects.deletedAt)))
       .orderBy(desc(projects.deletedAt))
       .limit(LIST_LIMIT),
+    listTrashedPrompts(userId, LIST_LIMIT),
   ])
 
   const items: TrashItem[] = [
@@ -81,6 +83,13 @@ export async function listTrash(userId: string): Promise<TrashItem[]> {
       resourceType: null,
       deletedAt: p.deletedAt!.toISOString(),
     })),
+    ...promptRows.map((p) => ({
+      id: p.id,
+      entityType: "prompt" as const,
+      title: p.title,
+      resourceType: null,
+      deletedAt: p.deletedAt!.toISOString(),
+    })),
   ]
   return items.sort((a, b) => (a.deletedAt < b.deletedAt ? 1 : -1))
 }
@@ -102,6 +111,27 @@ export async function restoreTask(userId: string, id: string): Promise<boolean> 
     .set({ deletedAt: null })
     .where(and(eq(tasks.id, id), eq(tasks.userId, userId), isNotNull(tasks.deletedAt)))
     .returning({ id: tasks.id })
+  return result.length > 0
+}
+
+export async function restorePrompt(userId: string, id: string): Promise<boolean> {
+  const result = await db
+    .update(prompts)
+    .set({ deletedAt: null })
+    .where(
+      and(eq(prompts.id, id), eq(prompts.userId, userId), isNotNull(prompts.deletedAt))
+    )
+    .returning({ id: prompts.id })
+  return result.length > 0
+}
+
+export async function permanentlyDeletePrompt(userId: string, id: string): Promise<boolean> {
+  const result = await db
+    .delete(prompts)
+    .where(
+      and(eq(prompts.id, id), eq(prompts.userId, userId), isNotNull(prompts.deletedAt))
+    )
+    .returning({ id: prompts.id })
   return result.length > 0
 }
 
@@ -194,7 +224,9 @@ export async function emptyTrash(userId: string): Promise<number> {
         ? await permanentlyDeleteResource(userId, item.id)
         : item.entityType === "task"
           ? await permanentlyDeleteTask(userId, item.id)
-          : await permanentlyDeleteProject(userId, item.id)
+          : item.entityType === "prompt"
+            ? await permanentlyDeletePrompt(userId, item.id)
+            : await permanentlyDeleteProject(userId, item.id)
     if (ok) count++
   }
   return count
@@ -228,6 +260,14 @@ export async function purgeOldTrash(maxAgeDays: number): Promise<number> {
     .where(and(isNotNull(projects.deletedAt), lt(projects.deletedAt, cutoff)))
   for (const p of oldProjects) {
     if (await permanentlyDeleteProject(p.userId, p.id)) count++
+  }
+
+  const oldPrompts = await db
+    .select({ id: prompts.id, userId: prompts.userId })
+    .from(prompts)
+    .where(and(isNotNull(prompts.deletedAt), lt(prompts.deletedAt, cutoff)))
+  for (const p of oldPrompts) {
+    if (await permanentlyDeletePrompt(p.userId, p.id)) count++
   }
 
   return count

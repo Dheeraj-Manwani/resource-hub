@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Prompts tab — mockups</title>
+<style>
+  :root{
+    --bg:#0a0a0a; --sunken:#050505; --surface:#141414; --raised:#1a1a1a;
+    --line:#262626; --line-strong:#333; --text:#f5f5f4; --muted:#a3a3a3; --subtle:#8a8a8a;
+    --brand:#ff6a00; --brand-hover:#ff7a1a; --brand-soft:rgb(255 106 0 / .12);
+    --ok:#34d399; --ok-soft:rgb(52 211 153 / .12);
+    --mono: "Geist Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+    --sans: "Geist", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{background:#000}
+  body{margin:0;font-family:var(--sans);color:var(--text);background:#000;-webkit-font-smoothing:antialiased}
+  .page{max-width:1240px;margin:0 auto;padding:40px 24px 120px}
+  .page>h1{font-size:22px;font-weight:600;margin:0 0 6px}
+  .page>p.lede{color:var(--muted);margin:0 0 36px;max-width:70ch;line-height:1.55;font-size:14px}
+  .sec-label{display:flex;align-items:baseline;gap:10px;margin:44px 0 12px}
+  .sec-label b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);font-weight:600}
+  .sec-label span{font-size:15px;font-weight:500}
+  .sec-label em{font-style:normal;color:var(--subtle);font-size:13px}
+  .i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .i.sm{width:14px;height:14px}.i.lg{width:20px;height:20px}
+
+  /* ---------- app window ---------- */
+  .win{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:224px 1fr;min-height:640px;position:relative}
+  .side{background:var(--sunken);border-right:1px solid var(--line);padding:14px 10px;font-size:13px}
+  .side .brand{display:flex;align-items:center;gap:8px;font-weight:600;padding:2px 8px 14px}
+  .side .brand i{width:22px;height:22px;border-radius:6px;background:var(--brand);display:block}
+  .nav a{display:flex;align-items:center;gap:8px;color:var(--muted);padding:6px 8px;border-radius:8px;text-decoration:none}
+  .nav a.on{background:var(--brand-soft);color:var(--text)}
+  .side h6{margin:16px 8px 6px;font-size:11px;font-weight:500;color:var(--subtle);letter-spacing:.06em;text-transform:uppercase}
+  .tree a{display:flex;align-items:center;gap:7px;color:var(--muted);padding:5px 8px;border-radius:8px;font-size:13px}
+  .tree a.on{background:var(--brand-soft);color:var(--text)}
+  .tree .l2{padding-left:24px}.tree .l3{padding-left:40px}
+  .dot{width:8px;height:8px;border-radius:3px;flex:none}
+  .main{padding:22px 28px 28px;min-width:0;position:relative}
+  .crumb{display:flex;align-items:center;gap:4px;color:var(--subtle);font-size:13px;margin-bottom:4px}
+  .crumb .cur{color:var(--muted)}
+  .title-row{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .title-row h2{font-size:28px;line-height:36px;font-weight:500;margin:0}
+  .ghost-ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--muted)}
+
+  /* pill tabs */
+  .tabs{display:inline-flex;gap:2px;padding:3px;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:14px}
+  .tab{display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:9px;font-size:13px;color:var(--muted);white-space:nowrap}
+  .tab .n{min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:rgb(255 255 255 / .06);font-size:11px;display:grid;place-items:center;color:var(--subtle);font-variant-numeric:tabular-nums}
+  .tab.on{background:var(--raised);color:var(--text);box-shadow:0 0 0 1px var(--line-strong) inset}
+  .tab.on .n{background:rgb(255 106 0 / .15);color:var(--brand)}
+  .tab.new{position:relative}
+  .callout{position:absolute;top:-9px;right:-6px;font-size:9px;font-weight:700;letter-spacing:.06em;background:var(--brand);color:#0a0a0a;border-radius:99px;padding:1px 6px}
+
+  /* toolbar */
+  .toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .search{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--subtle);font-size:13px;width:200px}
+  .search input{all:unset;flex:1;color:var(--text);font-size:13px;min-width:0}
+  .search input::placeholder{color:var(--subtle)}
+  kbd{font-family:var(--mono);font-size:10.5px;padding:1px 5px;border-radius:5px;border:1px solid var(--line-strong);background:var(--raised);color:var(--muted);line-height:1.5}
+  .sw{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+  .sw i{width:28px;height:16px;border-radius:99px;background:var(--line-strong);position:relative;display:block}
+  .sw i::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#d4d4d4}
+  .seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;background:var(--surface)}
+  .seg span{padding:0 10px;height:32px;display:grid;place-items:center;color:var(--subtle)}
+  .seg span.on{background:var(--raised);color:var(--text)}
+  .sel{height:34px;padding:0 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .spacer{flex:1}
+  .btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:10px;font:500 13px var(--sans);border:1px solid var(--line-strong);background:var(--surface);color:var(--text);cursor:pointer}
+  .btn{white-space:nowrap}
+  .btn:hover{background:var(--raised)}
+  .btn.pri{background:var(--brand);border-color:var(--brand);color:#0a0a0a}
+  .btn.pri:hover{background:var(--brand-hover)}
+  .btn.sm{height:28px;padding:0 10px;font-size:12px;border-radius:8px}
+
+  /* composer (fast capture) */
+  .composer{border:1px solid var(--line-strong);background:var(--surface);border-radius:16px;padding:12px 14px;margin-bottom:18px;transition:border-color .15s, box-shadow .15s}
+  .composer:focus-within{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+  .composer .t{all:unset;display:block;width:100%;font-size:15px;font-weight:500;padding:2px 0 8px;border-bottom:1px solid var(--line);margin-bottom:8px;color:var(--text)}
+  .composer .t::placeholder,.composer textarea::placeholder{color:var(--subtle);font-weight:400}
+  .composer textarea{all:unset;display:block;width:100%;min-height:44px;font:12.5px/1.6 var(--mono);color:var(--text);white-space:pre-wrap}
+  .composer .row{display:flex;align-items:center;gap:8px;margin-top:8px}
+  .composer .hint{font-size:12px;color:var(--subtle);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+
+  .scrim.live-modal{display:none;position:fixed;inset:0}.scrim.live-modal.show{display:grid}
+  .mi{all:unset;display:block;width:100%;box-sizing:border-box;color:var(--text);font-size:15px;font-weight:500;padding:8px 0}
+  .mi::placeholder{color:var(--subtle);font-weight:400}
+  .mi.mono{font:12.5px/1.65 var(--mono);border-top:1px solid var(--line);margin-top:6px;padding-top:12px;white-space:pre-wrap;overflow:auto}
+  .group-label{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--subtle);font-weight:500;margin:4px 0 8px}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+  .card{position:relative;display:flex;flex-direction:column;gap:9px;height:188px;padding:14px 14px 12px;border:1px solid var(--line);background:var(--surface);border-radius:16px;cursor:pointer;transition:border-color .12s,background .12s;text-align:left;outline:none}
+  .card:hover,.card.hover{border-color:var(--line-strong);background:var(--raised)}
+  .card:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .card .head{display:flex;align-items:center;gap:8px;padding-right:2px;min-height:22px}
+  .card h3{margin:0;font-size:15px;font-weight:500;line-height:20px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .pin{color:var(--brand)}
+  .card .acts{display:none;gap:2px;color:var(--subtle)}
+  .card:hover .acts,.card.hover .acts{display:flex}
+  .card:hover .pin-static,.card.hover .pin-static{display:none}
+  .acts span{width:24px;height:24px;border-radius:7px;display:grid;place-items:center}
+  .acts span:hover{background:#2a2a2a;color:var(--text)}
+  .card pre{margin:0;flex:1;overflow:hidden;font:12px/1.55 var(--mono);color:var(--muted);white-space:pre-wrap;word-break:break-word;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+  .card .foot{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--subtle)}
+  .card .foot .grow{flex:1}
+  .copy{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:8px;border:1px solid var(--line-strong);background:var(--bg);color:var(--text);font:500 12px var(--sans);cursor:pointer;min-width:78px;justify-content:center;transition:all .12s}
+  .card:hover .copy,.card.hover .copy{background:var(--brand);border-color:var(--brand);color:#0a0a0a}
+  .card.copied{border-color:var(--ok);background:rgb(52 211 153 / .05)}
+  .card.copied .copy,.card.copied:hover .copy{background:var(--ok);border-color:var(--ok);color:#052e1b}
+  .card.fresh{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+  .card .tin{all:unset;font-size:15px;font-weight:500;line-height:20px;flex:1;border-bottom:1px solid var(--brand);color:var(--text)}
+
+  /* toast */
+  .toast{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:var(--raised);border:1px solid var(--line-strong);border-radius:12px;padding:10px 12px 10px 14px;font-size:13px;box-shadow:0 12px 40px rgb(0 0 0 / .55);z-index:5;max-width:92%}
+  .toast .ck{width:18px;height:18px;border-radius:50%;background:var(--ok);color:#052e1b;display:grid;place-items:center;flex:none}
+  .toast a{color:var(--brand);font-weight:500;cursor:pointer}
+  .toast .q{color:var(--subtle);max-width:260px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .live-toast{opacity:0;pointer-events:none;transition:opacity .15s}
+  .live-toast.show{opacity:1;pointer-events:auto}
+
+  /* storyboard */
+  .story{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .step{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:16px;position:relative;min-height:290px;overflow:hidden}
+  .step .no{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:12px}
+  .step .no b{width:20px;height:20px;border-radius:50%;background:var(--brand);color:#0a0a0a;display:grid;place-items:center;font-size:11px}
+  .step .card{height:152px;cursor:default}
+  .keys{display:flex;gap:5px;align-items:center;justify-content:center;margin:20px 0 14px}
+  .keys kbd{font-size:13px;padding:5px 10px;border-radius:8px}
+  .keys span{color:var(--subtle)}
+  .cap{font-size:12px;color:var(--subtle);line-height:1.5;margin-top:12px}
+  .cap b{color:var(--text);font-weight:500}
+
+  /* states row */
+  .states{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .states .col>small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--subtle);margin-bottom:8px}
+  .states .card{height:176px;cursor:default}
+
+  /* dialog */
+  .scrim{background:rgb(0 0 0 / .62);position:absolute;inset:0;display:grid;place-items:center;padding:24px}
+  .dlg{width:min(720px,100%);background:var(--surface);border:1px solid var(--line-strong);border-radius:18px;box-shadow:0 12px 40px rgb(0 0 0 / .55);overflow:hidden}
+  .dlg .h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .dlg .h input{all:unset;flex:1;font-size:17px;font-weight:500;color:var(--text)}
+  .dlg .body{padding:0 16px}
+  .dlg .ta{font:13px/1.7 var(--mono);color:#e7e5e4;white-space:pre-wrap;padding:14px 0;min-height:290px}
+  .dlg .f{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:var(--bg);font-size:12px;color:var(--subtle)}
+  .caret{display:inline-block;width:1px;height:14px;background:var(--brand);vertical-align:-2px;animation:b 1s steps(1) infinite}
+  @keyframes b{50%{opacity:0}}
+  .dlg .btn.pri{height:34px}
+
+  .two{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+  .panel{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:18px}
+  .panel h4{margin:0 0 12px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--subtle);font-weight:500}
+  .sc{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;font-size:13px;color:var(--muted);align-items:center}
+  .sc dt{display:flex;gap:4px}
+  .sc dd{margin:0}
+  .empty{display:grid;place-items:center;text-align:center;padding:30px 10px;border:1px dashed var(--line-strong);border-radius:16px;color:var(--muted)}
+  .empty .ic{width:44px;height:44px;border-radius:14px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin-bottom:12px}
+  .empty h5{margin:0 0 4px;font-size:15px;font-weight:500;color:var(--text)}
+  .empty p{margin:0 0 14px;font-size:13px;max-width:34ch;line-height:1.5}
+  .phone{width:300px;border:1px solid var(--line-strong);border-radius:26px;padding:14px;background:var(--bg)}
+  .phone .card{height:150px;margin-bottom:10px}
+  ul.plain{margin:0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.7}
+  code{font-family:var(--mono);font-size:12px;color:#e7e5e4;background:var(--raised);padding:1px 5px;border-radius:5px}
+  @media (max-width:980px){.win{grid-template-columns:1fr}.side{display:none}.grid{grid-template-columns:repeat(2,1fr)}.story,.states,.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+  <symbol id="paste" viewBox="0 0 24 24"><path d="M15 2H9a1 1 0 0 0-1 1v2c0 .6.4 1 1 1h6c.6 0 1-.4 1-1V3c0-.6-.4-1-1-1Z"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="term" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+  <symbol id="updown" viewBox="0 0 24 24"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></symbol>
+</svg>
+
+<div class="page">
+  <h1>Prompts — a new entity, in its own project tab</h1>
+  <p class="lede">A prompt is a <b>title + plain text</b>, nothing else. <b>Copying never touches the server</b> — it only writes to your clipboard. The server is only involved when you create, edit or delete a prompt. Mockup 1 is live: click a card to copy it, press <kbd>Ctrl</kbd>+<kbd>V</kbd> anywhere on the page (not in a field) to open the New prompt modal with your clipboard pasted in, then <kbd>Enter</kbd> to create it. Hover a card and use the bin to try the delete confirmation.</p>
+
+  <!-- ===================== 1. MAIN, LIVE ===================== -->
+  <div class="sec-label"><b>Mockup 1</b><span>The Prompts tab</span><em>Client Work › Website Redesign (a sub-project). Tab sits after Docs, with a count badge like its siblings.</em></div>
+
+  <div class="win" id="win1">
+    <aside class="side">
+      <div class="brand"><i></i> Resource Hub</div>
+      <div class="nav">
+        <a><svg class="i"><use href="#grid"/></svg>Overview</a>
+        <a><svg class="i"><use href="#folder"/></svg>Resources</a>
+        <a><svg class="i"><use href="#pencil"/></svg>Docs</a>
+      </div>
+      <h6>Projects</h6>
+      <div class="tree">
+        <a><span class="dot" style="background:#f59e0b"></span>Inbox</a>
+        <a><span class="dot" style="background:#0ea5e9"></span>Client Work</a>
+        <a class="on l2"><span class="dot" style="background:#ff6a00"></span>Website Redesign</a>
+        <a class="l2"><span class="dot" style="background:#8b5cf6"></span>Brand Kit</a>
+        <a><span class="dot" style="background:#14b8a6"></span>Learning</a>
+        <a class="l2"><span class="dot" style="background:#ec4899"></span>AI Engineering</a>
+      </div>
+    </aside>
+
+    <section class="main">
+      <nav class="crumb">Resources <svg class="i sm"><use href="#chev"/></svg> Client Work <svg class="i sm"><use href="#chev"/></svg> <span class="cur">Website Redesign</span></nav>
+      <div class="title-row">
+        <span class="dot" style="width:14px;height:14px;background:#ff6a00;border-radius:5px"></span>
+        <h2>Website Redesign</h2>
+        <span class="ghost-ic"><svg class="i"><use href="#info"/></svg></span>
+      </div>
+
+      <div class="tabs">
+        <div class="tab">Resources <span class="n">24</span></div>
+        <div class="tab">Tasks <span class="n">8</span></div>
+        <div class="tab">Sub-projects <span class="n">3</span></div>
+        <div class="tab">Docs <span class="n">5</span></div>
+        <div class="tab on new">Prompts <span class="n" id="count">8</span><span class="callout">NEW</span></div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search"><svg class="i sm"><use href="#search"/></svg><input id="q" placeholder="Search prompts…" /></label>
+        <div class="sw"><i></i>Include sub-projects</div>
+        <span class="spacer"></span>
+        <button class="btn pri" id="newBtn"><svg class="i sm"><use href="#plus"/></svg>New prompt</button>
+      </div>
+
+      <div class="grid" id="all"></div>
+
+      <!-- live: create modal -->
+      <div class="scrim live-modal" id="createModal" style="z-index:10">
+        <div class="dlg" style="width:min(560px,100%)">
+          <div class="h">
+            <svg class="i" style="color:var(--brand)"><use href="#plus"/></svg>
+            <b style="font-size:15px;font-weight:500;flex:1">New prompt</b>
+            <span class="ghost-ic" id="cClose" style="cursor:pointer"><svg class="i"><use href="#x"/></svg></span>
+          </div>
+          <div class="body" style="padding:14px 16px">
+            <input class="mi" id="cTitle" placeholder="Title (optional — defaults to the first line)" />
+            <textarea class="mi mono" id="cBody" rows="9" placeholder="Paste or type your prompt…"></textarea>
+          </div>
+          <div class="f">
+            <div class="hint" style="display:flex;gap:6px;align-items:center"><kbd>Enter</kbd> create · <kbd>Shift</kbd><kbd>Enter</kbd> new line · <kbd>Esc</kbd> cancel</div>
+            <span class="spacer"></span>
+            <button class="btn" id="cCancel">Cancel</button>
+            <button class="btn pri" id="cSave">Create</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- live: delete confirm -->
+      <div class="scrim live-modal" id="delModal" style="z-index:11">
+        <div class="dlg" style="width:min(420px,100%)">
+          <div style="padding:18px 18px 6px">
+            <h4 style="margin:0 0 6px;font-size:16px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--text)" id="delTitle">Delete “…”?</h4>
+            <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.55">This prompt will move to Trash. You can restore it later.</p>
+          </div>
+          <div class="f" style="background:transparent;border-top:0;justify-content:flex-end">
+            <button class="btn" id="delCancel">Cancel</button>
+            <button class="btn" id="delOk" style="background:#ef4444;border-color:#ef4444;color:#fff">Delete</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast live-toast" id="toast">
+        <span class="ck"><svg class="i sm" style="width:12px;height:12px;stroke-width:3"><use href="#check"/></svg></span>
+        <span id="toastMsg">Copied</span>
+        <a id="toastUndo" style="display:none">Undo</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== 2. CAPTURE STORYBOARD ===================== -->
+  <div class="sec-label"><b>Mockup 2</b><span>Create flow</span><em>Paste, optionally type a title, press Enter. That’s the whole thing.</em></div>
+  <div class="story">
+    <div class="step">
+      <div class="no"><b>1</b>Copy a prompt anywhere, then on the tab…</div>
+      <div class="keys"><kbd>Ctrl</kbd><span>+</span><kbd>V</kbd></div>
+      <div class="cap">Works anywhere on the tab as long as you aren’t already typing in a field. It doesn’t save anything — it just opens the modal with your clipboard in it. The <b>New prompt</b> button opens the same modal, empty.</div>
+    </div>
+    <div class="step">
+      <div class="no"><b>2</b>The New prompt modal opens, text already pasted</div>
+      <div class="dlg" style="box-shadow:none">
+        <div class="h" style="padding:10px 12px"><svg class="i sm" style="color:var(--brand)"><use href="#plus"/></svg><b style="font-size:13px;font-weight:500;flex:1">New prompt</b><svg class="i sm" style="color:var(--subtle)"><use href="#x"/></svg></div>
+        <div style="padding:8px 12px">
+          <div style="font-size:14px;font-weight:500;padding:4px 0 8px;border-bottom:1px solid var(--line)">Code review — strict<span class="caret"></span></div>
+          <div style="font:11.5px/1.6 var(--mono);color:var(--muted);height:64px;overflow:hidden;padding-top:8px">You are a senior staff engineer doing a code review. Be direct. For every issue give: severity, the line, why it matters, and a concrete fix. Skip praise.</div>
+        </div>
+        <div class="f" style="padding:8px 12px;font-size:11px"><span><kbd>Enter</kbd> create</span><span class="spacer"></span><span class="btn sm">Cancel</span><span class="btn sm pri">Create</span></div>
+      </div>
+      <div class="cap">Cursor lands on the title. Type one, or leave it blank and the first line becomes the title. <b>Enter</b> creates it.</div>
+    </div>
+    <div class="step">
+      <div class="no"><b>3</b>Card appears at the top</div>
+      <div class="card fresh">
+        <div class="head"><h3>Code review — strict</h3></div>
+        <pre>You are a senior staff engineer doing a code review. Be direct. For every issue give: severity, the line, why it matters, and a concrete fix. Skip praise.</pre>
+        <div class="foot"><span>Just now</span><span class="grow"></span><span class="copy"><svg class="i sm"><use href="#copy"/></svg>Copy</span></div>
+      </div>
+      <div class="cap">Created optimistically — the card shows instantly while the single save request runs in the background.</div>
+    </div>
+  </div>
+
+  <!-- ===================== 3. CARD STATES ===================== -->
+  <div class="sec-label"><b>Mockup 3</b><span>Card anatomy &amp; states</span><em>The title is the biggest thing on the card so a prompt is recognisable at a glance.</em></div>
+  <div class="states">
+    <div class="col"><small>Default</small>
+      <div class="card"><div class="head"><h3>Commit message from diff</h3></div>
+      <pre>Write a conventional-commit message for the diff below. Subject ≤ 72 chars, imperative mood. Body explains why, not what.
+
+&lt;diff&gt;</pre>
+      <div class="foot"><span>Updated 2d ago</span><span class="grow"></span><span class="copy"><svg class="i sm"><use href="#copy"/></svg>Copy</span></div></div></div>
+    <div class="col"><small>Hover — Edit / Delete appear, Copy lights up</small>
+      <div class="card hover"><div class="head"><h3>Commit message from diff</h3><span class="acts"><span title="Edit"><svg class="i sm"><use href="#pencil"/></svg></span><span title="Delete"><svg class="i sm"><use href="#trash"/></svg></span></span></div>
+      <pre>Write a conventional-commit message for the diff below. Subject ≤ 72 chars, imperative mood. Body explains why, not what.
+
+&lt;diff&gt;</pre>
+      <div class="foot"><span>Updated 2d ago</span><span class="grow"></span><span class="copy"><svg class="i sm"><use href="#copy"/></svg>Copy</span></div></div></div>
+    <div class="col"><small>Just copied — green for 1.5s, then resets</small>
+      <div class="card copied"><div class="head"><h3>Commit message from diff</h3></div>
+      <pre>Write a conventional-commit message for the diff below. Subject ≤ 72 chars, imperative mood. Body explains why, not what.
+
+&lt;diff&gt;</pre>
+      <div class="foot"><span>Updated 2d ago</span><span class="grow"></span><span class="copy"><svg class="i sm" style="stroke-width:3"><use href="#check"/></svg>Copied</span></div></div></div>
+  </div>
+  <p style="color:var(--subtle);font-size:13px;margin:14px 0 0;line-height:1.6">
+    <b style="color:var(--muted)">Click anywhere on the card = copy.</b> The visible Copy button is the same action, for discoverability and touch. Nothing is recorded — no counts, no “last used”. The footer shows only when the prompt was last edited.
+  </p>
+
+  <!-- ===================== 4. DIALOG ===================== -->
+  <div class="sec-label"><b>Mockup 4</b><span>Edit dialog</span><em>Opened from the pencil icon. Save sends one update, and only if something changed.</em></div>
+  <div class="win" style="grid-template-columns:1fr;min-height:520px">
+    <div class="main" style="opacity:.28;pointer-events:none"><div class="title-row"><h2>Website Redesign</h2></div><div class="grid"><div class="card"></div><div class="card"></div><div class="card"></div></div></div>
+    <div class="scrim">
+      <div class="dlg">
+        <div class="h">
+          <svg class="i" style="color:var(--brand)"><use href="#term"/></svg>
+          <input value="Code review — strict" />
+          <span class="ghost-ic"><svg class="i"><use href="#x"/></svg></span>
+        </div>
+        <div class="body"><div class="ta">You are a senior staff engineer doing a code review.
+
+Rules:
+- Be direct. Skip praise and filler.
+- For every issue give: severity (blocker / major / nit), the exact line, why it matters, and a concrete fix.
+- If something is correct but surprising, say so in one sentence.
+- Do not rewrite code I didn’t ask about.
+
+End with a one-line verdict: ship / ship with fixes / do not ship.
+
+Here is the code:
+<span class="caret"></span></div></div>
+        <div class="f">
+          <span style="white-space:nowrap">842 characters</span>
+          <span class="btn sm" style="color:#f87171"><svg class="i sm"><use href="#trash"/></svg>Delete</span>
+          <span class="spacer"></span>
+          <span class="btn"><svg class="i sm"><use href="#copy"/></svg>Copy</span>
+          <span class="btn">Cancel</span>
+          <span class="btn pri">Save</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- delete confirm (static) -->
+  <div class="sec-label"><b>Mockup 4b</b><span>Delete confirmation</span><em>Shown from the card’s bin icon and from the edit dialog’s Delete button. Nothing is sent until you confirm.</em></div>
+  <div class="win" style="grid-template-columns:1fr;min-height:300px">
+    <div class="main" style="opacity:.28;pointer-events:none"><div class="grid"><div class="card"></div><div class="card"></div><div class="card"></div></div></div>
+    <div class="scrim">
+      <div class="dlg" style="width:min(420px,100%)">
+        <div style="padding:18px 18px 6px">
+          <h4 style="margin:0 0 6px;font-size:16px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--text)">Delete “Code review — strict”?</h4>
+          <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.55">This prompt will move to Trash. You can restore it later.</p>
+        </div>
+        <div class="f" style="background:transparent;border-top:0;justify-content:flex-end">
+          <span class="btn">Cancel</span>
+          <span class="btn" style="background:#ef4444;border-color:#ef4444;color:#fff">Delete</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 5. EMPTY + MOBILE ===================== -->
+  <div class="sec-label"><b>Mockup 5</b><span>Empty state &amp; mobile</span></div>
+  <div class="two">
+    <div class="panel">
+      <h4>Empty state</h4>
+      <div class="empty">
+        <div class="ic"><svg class="i lg"><use href="#term"/></svg></div>
+        <h5>No prompts yet</h5>
+        <p>Copy a prompt anywhere, press <kbd>Ctrl</kbd>+<kbd>V</kbd> on this tab, then <kbd>Enter</kbd>.</p>
+        <button class="btn pri"><svg class="i sm"><use href="#plus"/></svg>New prompt</button>
+      </div>
+      <h4 style="margin-top:22px">Keyboard — just these</h4>
+      <dl class="sc">
+        <dt><kbd>Ctrl</kbd><kbd>V</kbd></dt><dd>Open New prompt modal with the clipboard pasted in (anywhere on the tab)</dd>
+        <dt><kbd>Enter</kbd></dt><dd>Create the prompt</dd>
+        <dt><kbd>Shift</kbd><kbd>Enter</kbd></dt><dd>New line in the editor</dd>
+        <dt><kbd>Esc</kbd></dt><dd>Close any modal</dd>
+      </dl>
+    </div>
+    <div class="panel" style="display:grid;place-items:center">
+      <div class="phone">
+        <div style="font-size:12px;color:var(--subtle);margin-bottom:8px">Website Redesign › <span style="color:var(--text)">Prompts</span></div>
+        <button class="btn pri" style="width:100%;justify-content:center;margin-bottom:10px"><svg class="i sm"><use href="#plus"/></svg>New prompt</button>
+        <div class="card"><div class="head"><h3>Meeting notes → action items</h3></div>
+        <pre>Turn these notes into: decisions made, action items (owner + due date), open questions.</pre>
+        <div class="foot"><span>Updated 1w ago</span><span class="grow"></span><span class="copy" style="background:var(--brand);border-color:var(--brand);color:#0a0a0a"><svg class="i sm"><use href="#copy"/></svg>Copy</span></div></div>
+        <div style="font-size:11px;color:var(--subtle);text-align:center">Single column on phones — Copy is the tap target, so no hover is needed.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label"><b>Under the hood</b><span>What hits the server</span></div>
+  <div class="two">
+    <div class="panel"><h4>Per action</h4>
+      <dl class="sc" style="grid-template-columns:150px 1fr">
+        <dt>Open the tab</dt><dd>1 request: the project’s prompts (loaded once)</dd>
+        <dt>Copy</dt><dd><b style="color:var(--ok)">Nothing</b> — clipboard only, in the browser</dd>
+        <dt>Search</dt><dd><b style="color:var(--ok)">Nothing</b> — filters the list already loaded</dd>
+        <dt>Create</dt><dd>1 request, shown optimistically</dd>
+        <dt>Edit → Save</dt><dd>1 request, skipped if nothing changed</dd>
+        <dt>Delete</dt><dd>1 request (soft delete to Trash)</dd>
+      </dl></div>
+    <div class="panel"><h4>Data &amp; code</h4>
+      <ul class="plain">
+        <li>New table <code>prompts</code>: <code>id, userId, projectId, title, body, deletedAt, createdAt, updatedAt</code>. No counters, no pin flag, no revisions.</li>
+        <li><code>title</code> is always set: a blank title is stored as the first line (≈ 60 chars).</li>
+        <li>Routes under <code>/api/v1/prompts</code>, userId-scoped DAL, TanStack Query hooks.</li>
+        <li>Fifth project tab <code>?tab=prompts</code> in a new <code>project-prompts-tab.tsx</code>, reusing the toolbar, empty state, confirm dialog and toasts.</li>
+        <li>Copy uses <code>navigator.clipboard.writeText</code>; paste capture uses the document <code>paste</code> event (no permission prompt).</li>
+      </ul></div>
+  </div>
+</div>
+
+<script>
+const seed = [
+  {t:"Debug: root cause first", b:"Don’t suggest a fix yet. List the three most likely root causes ranked by probability, and for each the one command or log line that would confirm or rule it out.", ago:"today"},
+  {t:"Code review — strict", b:"You are a senior staff engineer doing a code review. Be direct. For every issue give: severity, the line, why it matters, and a concrete fix. Skip praise. End with a one-line verdict.", ago:"2d ago"},
+  {t:"Commit message from diff", b:"Write a conventional-commit message for the diff below. Subject ≤ 72 chars, imperative mood. Body explains why, not what.\n\n<diff>", ago:"2d ago"},
+  {t:"Explain like I’m new here", b:"Explain this module as if I joined the team yesterday. Start with what problem it solves, then the 3 files that matter most, then the gotchas.", ago:"4d ago"},
+  {t:"Summarize article → 5 bullets", b:"Summarize the article below in exactly 5 bullets. Each bullet: one claim + the evidence. No intro, no outro.", ago:"5d ago"},
+  {t:"Meeting notes → action items", b:"Turn these notes into: decisions made, action items (owner + due date), open questions.", ago:"1w ago"},
+  {t:"SQL from plain English", b:"Postgres 16. Schema is below. Write the query for my request, then explain the index it would use. Prefer CTEs over subqueries.", ago:"1w ago"},
+  {t:"Cold email — warm intro", b:"Write a 90-word email to {name} mentioning our shared contact {contact}. One specific compliment, one clear ask, no buzzwords.", ago:"2w ago"},
+];
+const $ = s => document.querySelector(s);
+const ic = n => `<svg class="i sm"><use href="#${n}"/></svg>`;
+let items = seed.map((x,i)=>({...x,id:i+1}));
+let nextId = 100, toastT, copiedId=null;
+
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function card(p){
+  return `<div class="card ${p.fresh?'fresh':''} ${copiedId===p.id?'copied':''}" tabindex="0" data-id="${p.id}" role="button" aria-label="Copy ${esc(p.t)}">
+    <div class="head"><h3 title="${esc(p.t)}">${esc(p.t)}</h3>
+      <span class="acts"><span title="Edit">${ic('pencil')}</span><span data-act="del" title="Delete">${ic('trash')}</span></span>
+    </div>
+    <pre>${esc(p.b)}</pre>
+    <div class="foot"><span>${p.fresh?'Just now':'Updated '+p.ago}</span><span class="grow"></span>
+      <span class="copy">${copiedId===p.id?ic('check').replace('class="i sm"','class="i sm" style="stroke-width:3"')+'Copied':ic('copy')+'Copy'}</span></div>
+  </div>`;
+}
+function render(){
+  const q = $('#q').value.trim().toLowerCase();
+  const f = items.filter(p=>!q||(p.t+' '+p.b).toLowerCase().includes(q));
+  $('#all').innerHTML = f.map(card).join('');
+  $('#count').textContent = items.length;
+}
+function toast(msg, undo){
+  $('#toastMsg').innerHTML = msg;
+  const u = $('#toastUndo'); u.style.display = undo?'':'none'; u.onclick = undo||null;
+  $('#toast').classList.add('show'); clearTimeout(toastT);
+  toastT = setTimeout(()=>$('#toast').classList.remove('show'), 2600);
+}
+async function copyText(t){ try{ await navigator.clipboard.writeText(t) }catch(e){} }
+function copyCard(id){
+  const p = items.find(x=>x.id===id); if(!p) return;
+  copyText(p.b); p.fresh=false; copiedId=id; render();
+  toast(`Copied <span class="q">“${esc(p.t)}”</span>`);
+  setTimeout(()=>{ if(copiedId===id){copiedId=null;render()} }, 1500);
+}
+const modalOpen = () => document.querySelector('#win1 .live-modal.show');
+function openCreate(text){
+  $('#cTitle').value=''; $('#cBody').value = text||'';
+  $('#createModal').classList.add('show'); $('#cTitle').focus();
+}
+function closeCreate(){ $('#createModal').classList.remove('show') }
+function create(){
+  const body = $('#cBody').value.replace(/\s+$/,''); if(!body) return;
+  const first = body.split(/\n/)[0].trim();
+  const t = $('#cTitle').value.trim() || (first.length>44? first.slice(0,44).trim()+'…' : first);
+  const p = {id:nextId++, t, b:body, ago:'just now', fresh:true};
+  items.forEach(x=>x.fresh=false); items.unshift(p); render(); closeCreate();
+  toast(`Prompt created <span class="q">“${esc(t)}”</span>`);
+}
+let deletingId=null;
+function askDelete(id){
+  const p = items.find(x=>x.id===id); if(!p) return;
+  deletingId=id; $('#delTitle').textContent = `Delete “${p.t}”?`;
+  $('#delModal').classList.add('show'); $('#delOk').focus();
+}
+function closeDelete(){ deletingId=null; $('#delModal').classList.remove('show') }
+document.addEventListener('click', e=>{
+  const c = e.target.closest('#win1 .card'); if(!c) return;
+  const id = +c.dataset.id;
+  if(e.target.closest('[data-act=del]')){ askDelete(id); return }
+  if(e.target.closest('.acts')) return;
+  copyCard(id);
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ closeCreate(); closeDelete(); return }
+  if(e.key==='Enter' && e.target.matches?.('#win1 .card')){ e.preventDefault(); copyCard(+e.target.dataset.id); return }
+  if(e.key==='Enter' && !e.shiftKey && e.target.matches?.('#cBody,#cTitle')){ e.preventDefault(); create() }
+});
+// Ctrl+V anywhere outside a field → open the New prompt modal with the clipboard text in it.
+document.addEventListener('paste', e=>{
+  if(e.target.matches?.('input,textarea') || modalOpen()) return;
+  const t = e.clipboardData?.getData('text'); if(!t) return;
+  e.preventDefault(); openCreate(t);
+});
+$('#cSave').onclick = create;
+$('#cCancel').onclick = $('#cClose').onclick = closeCreate;
+$('#newBtn').onclick = ()=>openCreate('');
+$('#delCancel').onclick = closeDelete;
+$('#delOk').onclick = ()=>{ const p=items.find(x=>x.id===deletingId); items = items.filter(x=>x.id!==deletingId); closeDelete(); render(); if(p) toast(`Moved to Trash <span class="q">“${esc(p.t)}”</span>`) };
+$('#q').addEventListener('input', render);
+render();
+</script>
+</body>
+</html>

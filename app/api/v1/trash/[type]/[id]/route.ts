@@ -1,6 +1,7 @@
 import { badRequest, notFound, parseId, route } from "@/lib/server/api"
 import {
   permanentlyDeleteProject,
+  permanentlyDeletePrompt,
   permanentlyDeleteResource,
   permanentlyDeleteTask,
 } from "@/lib/server/dal/trash"
@@ -13,12 +14,13 @@ const DELETERS = {
   resource: permanentlyDeleteResource,
   task: permanentlyDeleteTask,
   project: permanentlyDeleteProject,
+  prompt: permanentlyDeletePrompt,
 } as const
 
 function parseType(type: string) {
-  if (type !== "resource" && type !== "task" && type !== "project")
+  if (!Object.hasOwn(DELETERS, type))
     throw badRequest("Unknown trash entity type")
-  return type
+  return type as keyof typeof DELETERS
 }
 
 /** Permanent delete. */

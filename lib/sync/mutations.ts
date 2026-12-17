@@ -6,6 +6,7 @@ type Entity =
   | "resource"
   | "project"
   | "quick-note"
+  | "prompt"
   | "tag"
   | "reminder"
   | "settings"
@@ -98,6 +99,13 @@ const operations = {
     safeRetry: true,
   },
   "quick-note.delete": { label: "Moving doc to Trash", entity: "quick-note" },
+  "prompt.create": { label: "Creating prompt", entity: "prompt" },
+  "prompt.update": {
+    label: "Saving prompt",
+    entity: "prompt",
+    safeRetry: true,
+  },
+  "prompt.delete": { label: "Moving prompt to Trash", entity: "prompt" },
   "reminder.add": { label: "Adding reminder", entity: "task" },
   "reminder.delete": { label: "Removing reminder", entity: "task" },
   "reminder.dismiss": { label: "Dismissing reminder", entity: "reminder" },
@@ -180,7 +188,11 @@ export function describeMutation(meta: SyncMutationMeta, variables: unknown) {
               : "/overview"
             : entity === "quick-note"
               ? "/docs"
-              : entity === "tag"
+              : entity === "prompt"
+                ? typeof vars.projectId === "string"
+                  ? `/projects/${vars.projectId}?tab=prompts`
+                  : "/overview"
+                : entity === "tag"
                 ? "/tags"
                 : entity === "reminder"
                   ? "/calendar"

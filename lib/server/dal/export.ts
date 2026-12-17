@@ -8,6 +8,7 @@ import { listResources } from "./resources"
 import { listTagsWithCounts } from "./tags"
 import { listTasks } from "./tasks"
 import { listQuickNotes } from "./quick-notes"
+import { listAllPrompts } from "./prompts"
 import { buildHabitExport } from "./habit-export"
 import { getHabitPreferences } from "./habit-rewards"
 
@@ -15,6 +16,7 @@ export type ExportDocument = {
   exportedAt: string
   version: 1
   docs: Awaited<ReturnType<typeof listQuickNotes>>
+  prompts: Awaited<ReturnType<typeof listAllPrompts>>
   projects: Awaited<ReturnType<typeof getProjectTree>>
   resources: ResourceDto[]
   tasks: TaskDto[]
@@ -66,6 +68,7 @@ export async function buildExport(userId: string): Promise<ExportDocument> {
     exportedAt: new Date().toISOString(),
     version: 1,
     docs: await listQuickNotes(userId),
+    prompts: await listAllPrompts(userId),
     projects,
     resources,
     tasks,

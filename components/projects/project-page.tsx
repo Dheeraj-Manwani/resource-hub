@@ -21,6 +21,7 @@ import { useResourceChecklist } from "@/hooks/queries/resource-checklists"
 import { useShell } from "@/components/shell/shell-context"
 import { ProjectTasksSection } from "@/components/tasks/project-tasks-section"
 import { useProjectTaskProgress } from "@/hooks/queries/tasks"
+import { usePrompts } from "@/hooks/queries/prompts"
 import { useQuickNotes } from "@/hooks/queries/quick-notes"
 import { Button } from "@/components/ui/button"
 
@@ -40,11 +41,12 @@ import { AddExistingDialog } from "./add-existing-dialog"
 import { ProjectItemMenu } from "./project-item-menu"
 import { ProjectIconPicker } from "./project-icon-picker"
 import { ProjectInfoModal } from "./project-info-modal"
+import { ProjectPromptsTab } from "./project-prompts-tab"
 import { ProjectQuickNotesTab } from "./project-quick-notes-tab"
 import { ProjectSubprojectsTab } from "./project-subprojects-tab"
 import { ProjectScopeFilter } from "./project-tab-toolbar"
 
-const TABS = ["resources", "tasks", "subprojects", "notes"] as const
+const TABS = ["resources", "tasks", "subprojects", "notes", "prompts"] as const
 type Tab = (typeof TABS)[number]
 
 /** Keeps the active tab in the URL (`?tab=`) so it survives a refresh or a
@@ -203,6 +205,8 @@ export function ProjectPage({
     [tree, projectId]
   )
   const { data: notes } = useQuickNotes({ projectId, includeDescendants })
+  // Same filters as the tab, so the badge and the tab share one cached request.
+  const { data: prompts } = usePrompts({ projectId, includeDescendants })
 
   const baseFilters = useMemo(
     () => ({ projectId, includeDescendants }),
@@ -273,6 +277,10 @@ export function ProjectPage({
             <TabsTrigger value="notes">
               Docs
               <TabCount value={notes?.length} active={tab === "notes"} />
+            </TabsTrigger>
+            <TabsTrigger value="prompts">
+              Prompts
+              <TabCount value={prompts?.length} active={tab === "prompts"} />
             </TabsTrigger>
           </TabsList>
         </div>
@@ -385,6 +393,14 @@ export function ProjectPage({
 
         <TabsContent value="notes">
           <ProjectQuickNotesTab
+            projectId={projectId}
+            includeDescendants={includeDescendants}
+            onIncludeDescendantsChange={setIncludeDescendants}
+          />
+        </TabsContent>
+
+        <TabsContent value="prompts">
+          <ProjectPromptsTab
             projectId={projectId}
             includeDescendants={includeDescendants}
             onIncludeDescendantsChange={setIncludeDescendants}

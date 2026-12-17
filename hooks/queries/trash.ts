@@ -24,6 +24,7 @@ function invalidateAfterTrashChange(qc: ReturnType<typeof useQueryClient>) {
   void qc.invalidateQueries({ queryKey: ["resources"] })
   void qc.invalidateQueries({ queryKey: ["tasks"] })
   void qc.invalidateQueries({ queryKey: ["projects"] })
+  void qc.invalidateQueries({ queryKey: ["prompts"] })
 }
 
 export function useRestoreFromTrash() {

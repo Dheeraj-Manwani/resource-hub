@@ -66,8 +66,11 @@ const relatedRoots: Record<string, string[]> = {
     "command-search",
   ],
   "quick-note": ["quick-notes", "projects", "overview"],
+  // Prompts patch their own cache from the server response, so a write never
+  // triggers a refetch.
+  prompt: [],
   tag: ["tags", "resources", "tasks", "overview", "search", "command-search"],
-  trash: ["trash", "resources", "tasks", "projects", "overview"],
+  trash: ["trash", "resources", "tasks", "projects", "overview", "prompts"],
   reminder: ["reminders"],
   settings: ["settings", "overview", "habits"],
   token: ["tokens"],

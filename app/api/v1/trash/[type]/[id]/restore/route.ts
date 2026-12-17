@@ -1,5 +1,10 @@
 import { badRequest, json, notFound, parseId, route } from "@/lib/server/api"
-import { restoreProject, restoreResource, restoreTask } from "@/lib/server/dal/trash"
+import {
+  restoreProject,
+  restorePrompt,
+  restoreResource,
+  restoreTask,
+} from "@/lib/server/dal/trash"
 import { requireApiUser } from "@/lib/server/dal/session"
 import { writeLimit } from "@/lib/server/rate-limit"
 
@@ -9,12 +14,13 @@ const RESTORERS = {
   resource: restoreResource,
   task: restoreTask,
   project: restoreProject,
+  prompt: restorePrompt,
 } as const
 
 function parseType(type: string) {
-  if (type !== "resource" && type !== "task" && type !== "project")
+  if (!Object.hasOwn(RESTORERS, type))
     throw badRequest("Unknown trash entity type")
-  return type
+  return type as keyof typeof RESTORERS
 }
 
 export const POST = route(async (_request, ctx: Ctx) => {
