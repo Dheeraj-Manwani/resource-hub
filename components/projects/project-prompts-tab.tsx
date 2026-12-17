@@ -10,6 +10,7 @@ import {
   PromptDialog,
   type PromptDialogState,
 } from "@/components/prompts/prompt-dialog"
+import { PromptFillDialog } from "@/components/prompts/prompt-fill-dialog"
 import { QueryFeedback } from "@/components/query-feedback"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -45,6 +46,7 @@ export function ProjectPromptsTab({
   const remove = useDeletePrompt()
   const [dialog, setDialog] = useState<PromptDialogState>(null)
   const [deleting, setDeleting] = useState<PromptDto | null>(null)
+  const [filling, setFilling] = useState<PromptDto | null>(null)
   const [search, setSearch] = useState("")
 
   // Ctrl+V anywhere on the tab (outside a field or dialog) opens the New prompt
@@ -164,6 +166,7 @@ export function ProjectPromptsTab({
               key={prompt.id}
               prompt={prompt}
               onEdit={() => setDialog({ mode: "edit", prompt })}
+              onFill={() => setFilling(prompt)}
               onDelete={() => setDeleting(prompt)}
             />
           ))}
@@ -179,6 +182,8 @@ export function ProjectPromptsTab({
           setDeleting(prompt)
         }}
       />
+
+      <PromptFillDialog prompt={filling} onClose={() => setFilling(null)} />
 
       <ConfirmDialog
         open={!!deleting}

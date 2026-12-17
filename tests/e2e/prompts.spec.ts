@@ -169,3 +169,87 @@ test("Prompts: paste to create, copy and search stay local, edit, delete with co
     fullPage: true,
   })
 })
+
+test("Prompts: Fill in & copy swaps placeholders in a throwaway copy and never saves", async ({
+  page,
+  context,
+  testAccount,
+}) => {
+  void testAccount
+  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  const projectResponse = await page.request.post("/api/v1/projects", {
+    data: { name: "Fill project" },
+  })
+  const project = (await projectResponse.json()) as { id: string }
+  const original = "Write an email to {name} at {{company}}.\nKeep it short."
+  const created = await page.request.post("/api/v1/prompts", {
+    data: { projectId: project.id, title: "Cold email", body: original },
+  })
+  expect(created.ok()).toBe(true)
+
+  const calls = trackPromptRequests(page)
+  await page.goto(`/projects/${project.id}?tab=prompts`)
+  await page
+    .getByRole("button", { name: "Fill in placeholders for Cold email" })
+    .click({ timeout: 90_000 })
+  const dialog = page.getByRole("dialog", { name: "Fill in & copy" })
+  const area = dialog.getByLabel("Prompt text to fill in")
+  await expect(dialog.getByRole("status")).toHaveText("2 placeholders left")
+
+  // The first placeholder starts selected, so typing replaces it.
+  await expect
+    .poll(() =>
+      area.evaluate((el: HTMLTextAreaElement) =>
+        el.value.slice(el.selectionStart, el.selectionEnd)
+      )
+    )
+    .toBe("{name}")
+  await page.keyboard.type("Priya")
+  await expect(dialog.getByRole("status")).toHaveText("1 placeholder left")
+  await dialog.getByRole("button", { name: "Next placeholder" }).click()
+  await page.keyboard.type("Acme")
+  await expect(dialog.getByRole("status")).toHaveText("All placeholders filled")
+  await expect(area).toHaveValue(
+    "Write an email to Priya at Acme.\nKeep it short."
+  )
+
+  await page.screenshot({ path: "test-results/prompts-fill.png" })
+  await dialog.getByRole("button", { name: "Copy", exact: true }).click()
+  await expect(dialog).toContainText("Copied")
+  const clipboard = await page.evaluate(() => navigator.clipboard.readText())
+  expect(clipboard.replace(/\r\n/g, "\n")).toBe(
+    "Write an email to Priya at Acme.\nKeep it short."
+  )
+
+  // Reset restores the original text.
+  await dialog.getByRole("button", { name: "Reset" }).click()
+  await expect(area).toHaveValue(original)
+  await dialog.getByLabel("Prompt text to fill in").fill("scratch edit")
+
+  // Closing discards the scratch copy; the saved prompt is untouched and the
+  // whole interaction sent no request beyond the initial load.
+  await dialog
+    .getByRole("button", { name: "Close", exact: true })
+    .first()
+    .click()
+  await expect(dialog).toHaveCount(0)
+  await page
+    .getByRole("button", { name: "Fill in placeholders for Cold email" })
+    .click()
+  await expect(area).toHaveValue(original)
+  await dialog
+    .getByRole("button", { name: "Close", exact: true })
+    .first()
+    .click()
+  expect(calls.filter((call) => !call.startsWith("GET "))).toEqual([])
+
+  await page.reload()
+  await expect(
+    page.getByRole("button", { name: "Copy Cold email" })
+  ).toBeVisible({ timeout: 90_000 })
+  const saved = await page.request.get(
+    `/api/v1/prompts?projectId=${project.id}`
+  )
+  const { items } = (await saved.json()) as { items: { body: string }[] }
+  expect(items[0].body).toBe(original)
+})

@@ -1,6 +1,12 @@
 "use client"
 
-import { CheckIcon, CopyIcon, PencilIcon, Trash2Icon } from "lucide-react"
+import {
+  CheckIcon,
+  CopyIcon,
+  PencilIcon,
+  TextCursorInputIcon,
+  Trash2Icon,
+} from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "react-hot-toast"
 
@@ -14,15 +20,18 @@ import { copyText } from "./copy-text"
 const PREVIEW_CHARS = 400
 
 /** Clicking anywhere on the card copies it. Copy is purely client-side: it
- * writes to the clipboard and records nothing. Edit and Delete are the only
- * ways into a dialog, so a stray click never opens one. */
+ * writes to the clipboard and records nothing. Edit, Fill in & copy and Delete
+ * are the only ways into a dialog, so a stray click never opens one. */
 export function PromptCard({
   prompt,
   onEdit,
+  onFill,
   onDelete,
 }: {
   prompt: PromptDto
   onEdit: () => void
+  /** Opens the throwaway "Fill in & copy" editor; saves nothing. */
+  onFill: () => void
   onDelete: () => void
 }) {
   const [copied, setCopied] = useState(false)
@@ -95,20 +104,31 @@ export function PromptCard({
         <span className="truncate">
           Updated {formatRelative(prompt.updatedAt)}
         </span>
-        <Button
-          size="sm"
-          variant="outline"
-          aria-label={`Copy ${prompt.title}`}
-          onClick={() => void copy()}
-          className={cn(
-            "ml-auto min-w-20 shrink-0 group-hover:border-brand group-hover:bg-brand group-hover:text-brand-fg dark:group-hover:bg-brand",
-            copied &&
-              "border-emerald-400 bg-emerald-400 text-emerald-950 group-hover:border-emerald-400 group-hover:bg-emerald-400 group-hover:text-emerald-950 dark:bg-emerald-400"
-          )}
-        >
-          {copied ? <CheckIcon /> : <CopyIcon />}
-          <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
-        </Button>
+        <div className="ml-auto flex shrink-0 items-center gap-1">
+          <Button
+            size="icon-sm"
+            variant="ghost"
+            title="Fill in & copy"
+            aria-label={`Fill in placeholders for ${prompt.title}`}
+            onClick={onFill}
+          >
+            <TextCursorInputIcon />
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            aria-label={`Copy ${prompt.title}`}
+            onClick={() => void copy()}
+            className={cn(
+              "min-w-20 shrink-0 group-hover:border-brand group-hover:bg-brand group-hover:text-brand-fg dark:group-hover:bg-brand",
+              copied &&
+                "border-emerald-400 bg-emerald-400 text-emerald-950 group-hover:border-emerald-400 group-hover:bg-emerald-400 group-hover:text-emerald-950 dark:bg-emerald-400"
+            )}
+          >
+            {copied ? <CheckIcon /> : <CopyIcon />}
+            <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+          </Button>
+        </div>
       </div>
     </div>
   )
