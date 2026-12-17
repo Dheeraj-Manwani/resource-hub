@@ -14,7 +14,8 @@ TanStack Query, Cloudflare R2, Tiptap.
 
 ## Local setup
 
-Requirements: Node 22+, pnpm, Docker.
+Requirements: Node 22+, pnpm, Docker
+.
 
 ```bash
 pnpm install
