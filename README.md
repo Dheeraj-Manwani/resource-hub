@@ -44,7 +44,7 @@ and cards use the remote snapshot images directly.
    PDF) then load straight from that URL instead of a signed redirect, which
    avoids the redirect hop and the 5-minute presign expiry during long
    playback. Downloads (`?download=1`, forcing `Content-Disposition:
-   attachment`) always go through the signed route either way, since a public
+attachment`) always go through the signed route either way, since a public
    URL can't do that.
 2. Create an R2 API token with _Object Read & Write_ on that bucket. Set
    `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_BUCKET`.
@@ -66,20 +66,20 @@ app writes stays under the `resource/` prefix of the bucket.
 
 ## Environment variables
 
-| Variable                                                                 | Required       | Purpose                                            |
-| ------------------------------------------------------------------------ | -------------- | -------------------------------------------------- |
-| `DATABASE_URL`                                                           | yes            | Postgres connection string                         |
-| `BETTER_AUTH_SECRET`                                                     | yes            | Session signing secret (`openssl rand -base64 32`) |
-| `BETTER_AUTH_URL`                                                        | yes            | App base URL, e.g. `http://localhost:3000`         |
-| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`                              | yes            | Google OAuth client                                |
-| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | for uploads    | Cloudflare R2                                      |
+| Variable                                                                 | Required       | Purpose                                               |
+| ------------------------------------------------------------------------ | -------------- | ----------------------------------------------------- |
+| `DATABASE_URL`                                                           | yes            | Postgres connection string                            |
+| `BETTER_AUTH_SECRET`                                                     | yes            | Session signing secret (`openssl rand -base64 32`)    |
+| `BETTER_AUTH_URL`                                                        | yes            | App base URL, e.g. `http://localhost:3000`            |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`                              | yes            | Google OAuth client                                   |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | for uploads    | Cloudflare R2                                         |
 | `R2_PUBLIC_URL`                                                          | no             | Bucket's public URL, for direct (non-signed) previews |
-| `UPLOAD_MAX_IMAGE_MB` / `UPLOAD_MAX_FILE_MB`                             | no             | Upload limits (defaults 20 / 50)                   |
-| `CRON_SECRET`                                                            | prod (Phase 6) | Protects `/api/cron/*`                             |
-| `GITHUB_TOKEN`                                                           | no             | Higher GitHub API rate limit                       |
-| `YOUTUBE_API_KEY`                                                        | no             | YouTube published date and duration                |
-| `META_OEMBED_TOKEN`                                                      | no             | Instagram oEmbed (`app_id\|client_token`)          |
-| `SEED_USER_EMAIL`                                                        | no             | Target account for `pnpm db:seed`                  |
+| `UPLOAD_MAX_IMAGE_MB` / `UPLOAD_MAX_FILE_MB`                             | no             | Upload limits (defaults 20 / 50)                      |
+| `CRON_SECRET`                                                            | prod (Phase 6) | Protects `/api/cron/*`                                |
+| `GITHUB_TOKEN`                                                           | no             | Higher GitHub API rate limit                          |
+| `YOUTUBE_API_KEY`                                                        | no             | YouTube published date and duration                   |
+| `META_OEMBED_TOKEN`                                                      | no             | Instagram oEmbed (`app_id\|client_token`)             |
+| `SEED_USER_EMAIL`                                                        | no             | Target account for `pnpm db:seed`                     |
 
 The server validates these at boot (`lib/env.ts`) and fails with a list of
 what's missing.
