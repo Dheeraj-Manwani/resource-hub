@@ -17,9 +17,13 @@ import {
 export const GET = route(async (request) => {
   const user = await requireApiUser()
   const query = parseQuery(request, listPromptsQuerySchema)
-  const projectIds = query.includeDescendants
-    ? ((await getDescendantIds(user.id, query.projectId)) ?? [query.projectId])
-    : [query.projectId]
+  const projectIds = !query.projectId
+    ? undefined
+    : query.includeDescendants
+      ? ((await getDescendantIds(user.id, query.projectId)) ?? [
+          query.projectId,
+        ])
+      : [query.projectId]
   return json({ items: await listPrompts(user.id, projectIds) })
 })
 
@@ -28,6 +32,6 @@ export const POST = route(async (request) => {
   await writeLimit(user.id)
   const input = await parseBody(request, createPromptSchema)
   const prompt = await createPrompt(user.id, input)
-  if (!prompt) throw badRequest("Project not found")
+  if (!prompt) throw badRequest("Couldn't create this prompt")
   return json(prompt, { status: 201 })
 })

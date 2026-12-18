@@ -18,6 +18,7 @@ import {
   TagIcon,
   Trash2Icon,
   SproutIcon,
+  TerminalIcon,
 } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
@@ -34,6 +35,7 @@ const NAV_ACTIONS = [
   { label: "Tasks", href: "/tasks", icon: ListTodoIcon },
   { label: "Habits", href: "/habits", icon: SproutIcon },
   { label: "Calendar", href: "/calendar", icon: CalendarDaysIcon },
+  { label: "Prompts", href: "/prompts", icon: TerminalIcon },
   { label: "Tags", href: "/tags", icon: TagIcon },
   { label: "Trash", href: "/trash", icon: Trash2Icon },
   { label: "Settings", href: "/settings", icon: SettingsIcon },
@@ -131,7 +133,8 @@ export function CommandPalette() {
         !data.tasks.length &&
         !data.projects.length &&
         !data.tags.length &&
-        !data.habits.length ? (
+        !data.habits.length &&
+        !data.prompts.length ? (
           <p className="py-6 text-center text-sm text-subtle">Nothing found</p>
         ) : null}
 
@@ -258,6 +261,22 @@ export function CommandPalette() {
                     }
                   >
                     <SproutIcon className="size-4 text-subtle" />
+                    <span className="truncate">{hit.title}</span>
+                  </PaletteItem>
+                ))}
+              </Command.Group>
+            ) : null}
+            {data?.prompts.length ? (
+              <Command.Group
+                heading="Prompts"
+                className="px-2 py-1.5 text-xs font-medium text-subtle [&_[cmdk-group-items]]:mt-1"
+              >
+                {data.prompts.map((hit) => (
+                  <PaletteItem
+                    key={hit.id}
+                    onSelect={() => go(() => router.push(hit.url!))}
+                  >
+                    <TerminalIcon className="size-4 text-subtle" />
                     <span className="truncate">{hit.title}</span>
                   </PaletteItem>
                 ))}

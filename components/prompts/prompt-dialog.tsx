@@ -22,11 +22,24 @@ import {
 import { cn } from "@/lib/utils"
 
 import { copyText } from "./copy-text"
+import { LocationFields } from "./location-fields"
 
 export type PromptDialogState =
-  { mode: "create"; body: string } | { mode: "edit"; prompt: PromptDto } | null
+  | {
+      mode: "create"
+      body: string
+      folderId: string | null
+      projectId: string | null
+    }
+  | { mode: "edit"; prompt: PromptDto }
+  | null
 
-type Submit = { title: string; body: string }
+export type PromptSubmit = {
+  title: string
+  body: string
+  folderId: string | null
+  projectId: string | null
+}
 
 function PromptForm({
   state,
@@ -36,18 +49,21 @@ function PromptForm({
 }: {
   state: NonNullable<PromptDialogState>
   onClose: () => void
-  onSubmit: (value: Submit) => void
+  onSubmit: (value: PromptSubmit) => void
   onDelete: (prompt: PromptDto) => void
 }) {
   const editing = state.mode === "edit"
   const [title, setTitle] = useState(editing ? state.prompt.title : "")
   const [body, setBody] = useState(editing ? state.prompt.body : state.body)
+  const initial = editing ? state.prompt : state
+  const [folderId, setFolderId] = useState(initial.folderId)
+  const [projectId, setProjectId] = useState(initial.projectId)
   const empty = !body.trim()
   const tooLong = body.length > PROMPT_BODY_MAX
 
   function submit() {
     if (empty || tooLong) return
-    onSubmit({ title, body })
+    onSubmit({ title, body, folderId, projectId })
   }
 
   // Enter creates (Shift+Enter is a new line). While editing, Enter in the body
@@ -86,6 +102,12 @@ function PromptForm({
           value={body}
           onChange={(e) => setBody(e.target.value)}
           onKeyDown={(e) => onKeyDown(e, true)}
+        />
+        <LocationFields
+          folderId={folderId}
+          projectId={projectId}
+          onFolderChange={setFolderId}
+          onProjectChange={setProjectId}
         />
         <p className={cn("text-xs text-subtle", tooLong && "text-destructive")}>
           {body.length.toLocaleString()} / {PROMPT_BODY_MAX.toLocaleString()}{" "}
@@ -139,7 +161,7 @@ export function PromptDialog({
 }: {
   state: PromptDialogState
   onClose: () => void
-  onSubmit: (state: NonNullable<PromptDialogState>, value: Submit) => void
+  onSubmit: (state: NonNullable<PromptDialogState>, value: PromptSubmit) => void
   onDelete: (prompt: PromptDto) => void
 }) {
   return (

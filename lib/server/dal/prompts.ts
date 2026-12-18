@@ -4,36 +4,62 @@ import { and, desc, eq, inArray, isNotNull, isNull } from "drizzle-orm"
 import { uuidv7 } from "uuidv7"
 
 import { db } from "@/lib/db"
-import { projects, prompts } from "@/lib/db/schema"
+import { projects, promptFolders, prompts } from "@/lib/db/schema"
 import {
   resolvePromptTitle,
   toPromptDto,
   type PromptDto,
 } from "@/lib/prompts/dto"
-import { notFound } from "@/lib/server/api"
+import { badRequest, notFound } from "@/lib/server/api"
 
-async function ownsProject(userId: string, projectId: string) {
-  const [row] = await db
-    .select({ id: projects.id })
-    .from(projects)
-    .where(and(eq(projects.id, projectId), eq(projects.userId, userId)))
-    .limit(1)
-  return !!row
+/** A prompt may only point at the caller's own project and folder. */
+async function assertPlacement(
+  userId: string,
+  target: { projectId?: string | null; folderId?: string | null }
+) {
+  if (target.projectId) {
+    const [row] = await db
+      .select({ id: projects.id })
+      .from(projects)
+      .where(
+        and(
+          eq(projects.id, target.projectId),
+          eq(projects.userId, userId),
+          isNull(projects.deletedAt)
+        )
+      )
+      .limit(1)
+    if (!row) throw badRequest("Project not found")
+  }
+  if (target.folderId) {
+    const [row] = await db
+      .select({ id: promptFolders.id })
+      .from(promptFolders)
+      .where(
+        and(
+          eq(promptFolders.id, target.folderId),
+          eq(promptFolders.userId, userId)
+        )
+      )
+      .limit(1)
+    if (!row) throw badRequest("Folder not found")
+  }
 }
 
-/** Prompts for the given projects, newest-edited first. */
+/** Newest-edited first: the given projects' prompts, or with no list the
+ * whole library. */
 export async function listPrompts(
   userId: string,
-  projectIds: string[]
+  projectIds?: string[]
 ): Promise<PromptDto[]> {
-  if (!projectIds.length) return []
+  if (projectIds && !projectIds.length) return []
   const rows = await db
     .select()
     .from(prompts)
     .where(
       and(
         eq(prompts.userId, userId),
-        inArray(prompts.projectId, projectIds),
+        projectIds ? inArray(prompts.projectId, projectIds) : undefined,
         isNull(prompts.deletedAt)
       )
     )
@@ -51,25 +77,27 @@ export async function listAllPrompts(userId: string): Promise<PromptDto[]> {
   return rows.map(toPromptDto)
 }
 
-/** Returns null when the project isn't the caller's. A retried create with the
- * same `clientId` returns the row it already made instead of a duplicate. */
+/** A retried create with the same `clientId` returns the row it already made
+ * instead of a duplicate; null if that id belongs to someone else. */
 export async function createPrompt(
   userId: string,
   input: {
     clientId?: string
-    projectId: string
+    projectId?: string | null
+    folderId?: string | null
     title?: string | null
     body: string
   }
 ): Promise<PromptDto | null> {
-  if (!(await ownsProject(userId, input.projectId))) return null
+  await assertPlacement(userId, input)
   const id = input.clientId ?? uuidv7()
   const [row] = await db
     .insert(prompts)
     .values({
       id,
       userId,
-      projectId: input.projectId,
+      projectId: input.projectId ?? null,
+      folderId: input.folderId ?? null,
       title: resolvePromptTitle(input.title, input.body),
       body: input.body,
     })
@@ -86,7 +114,12 @@ export async function createPrompt(
 export async function updatePrompt(
   userId: string,
   id: string,
-  patch: { title?: string | null; body?: string }
+  patch: {
+    title?: string | null
+    body?: string
+    projectId?: string | null
+    folderId?: string | null
+  }
 ): Promise<PromptDto> {
   const [current] = await db
     .select()
@@ -105,11 +138,28 @@ export async function updatePrompt(
     patch.title === undefined
       ? current.title
       : resolvePromptTitle(patch.title, body)
-  if (body === current.body && title === current.title)
-    return toPromptDto(current)
+  const projectId =
+    patch.projectId === undefined ? current.projectId : patch.projectId
+  const folderId =
+    patch.folderId === undefined ? current.folderId : patch.folderId
+  const edited = body !== current.body || title !== current.title
+  const moved = projectId !== current.projectId || folderId !== current.folderId
+  if (!edited && !moved) return toPromptDto(current)
+  // Only check what is changing: an untouched project may be in Trash.
+  await assertPlacement(userId, {
+    projectId: projectId === current.projectId ? null : projectId,
+    folderId: folderId === current.folderId ? null : folderId,
+  })
   const [row] = await db
     .update(prompts)
-    .set({ title, body })
+    .set({
+      title,
+      body,
+      projectId,
+      folderId,
+      // Re-filing isn't an edit, so it keeps the "updated" time and order.
+      ...(edited ? {} : { updatedAt: current.updatedAt }),
+    })
     .where(and(eq(prompts.id, id), eq(prompts.userId, userId)))
     .returning()
   return toPromptDto(row)

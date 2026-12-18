@@ -2,7 +2,9 @@ import type { prompts } from "@/lib/db/schema"
 
 export type PromptDto = {
   id: string
-  projectId: string
+  /** A prompt lives in the library; a project and a folder are both optional. */
+  projectId: string | null
+  folderId: string | null
   title: string
   body: string
   createdAt: string
@@ -32,6 +34,7 @@ export function toPromptDto(row: typeof prompts.$inferSelect): PromptDto {
   return {
     id: row.id,
     projectId: row.projectId,
+    folderId: row.folderId,
     title: row.title,
     body: row.body,
     createdAt: row.createdAt.toISOString(),

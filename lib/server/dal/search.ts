@@ -1,11 +1,22 @@
 import "server-only"
 
-import { and, desc, eq, exists, gte, lte, sql, type SQL } from "drizzle-orm"
+import {
+  and,
+  desc,
+  eq,
+  exists,
+  gte,
+  inArray,
+  lte,
+  sql,
+  type SQL,
+} from "drizzle-orm"
 
 import { db } from "@/lib/db"
 import {
   projectResources,
   projects,
+  prompts,
   resourceTags,
   resources,
   taskResources,
@@ -25,7 +36,7 @@ const HEADLINE_OPTS = `StartSel=${SNIPPET_START},StopSel=${SNIPPET_END},MaxFragm
 
 export type SearchHit = {
   id: string
-  entityType: "resource" | "task" | "project" | "tag" | "habit"
+  entityType: "resource" | "task" | "project" | "tag" | "habit" | "prompt"
   title: string
   snippet: string | null
   url: string | null
@@ -40,6 +51,7 @@ export type SearchResults = {
   projects: SearchHit[]
   tags: SearchHit[]
   habits: SearchHit[]
+  prompts: SearchHit[]
 }
 
 function tsq(q: string): SQL {
@@ -406,6 +418,71 @@ async function searchHabits(
     })),
   ].slice(0, limit)
 }
+async function searchPrompts(
+  userId: string,
+  query: SearchQuery,
+  projectIds: string[] | undefined,
+  limit: number
+): Promise<SearchHit[]> {
+  // Prompts have no tags, types, favorites or linked tasks to match.
+  if (
+    query.tag ||
+    query.resourceType ||
+    query.favorite !== undefined ||
+    query.linked !== undefined
+  )
+    return []
+  const q = query.q
+  const conditions: SQL[] = [
+    eq(prompts.userId, userId),
+    sql`${prompts.deletedAt} is null`,
+  ]
+  if (projectIds)
+    conditions.push(
+      projectIds.length ? inArray(prompts.projectId, projectIds) : sql`false`
+    )
+  if (query.from) conditions.push(gte(prompts.createdAt, new Date(query.from)))
+  if (query.to) conditions.push(lte(prompts.createdAt, new Date(query.to)))
+
+  const text = sql`${prompts.title} || ' ' || ${prompts.body}`
+  let rank: SQL | undefined
+  if (q) {
+    // Substring matching as well, so part of a word finds a prompt.
+    const like = `%${q.replace(/[\\%_]/g, "\\$&")}%`
+    conditions.push(
+      sql`(to_tsvector('simple', ${text}) @@ ${tsq(q)} or ${text} ilike ${like} or word_similarity(${q}, ${prompts.title}) > 0.3)`
+    )
+    rank = sql`greatest(ts_rank(to_tsvector('simple', ${text}), ${tsq(q)}), word_similarity(${q}, ${prompts.title}))`
+  }
+
+  const rows = await db
+    .select({
+      id: prompts.id,
+      title: prompts.title,
+      createdAt: prompts.createdAt,
+      snippet: q
+        ? sql<
+            string | null
+          >`ts_headline('simple', ${prompts.body}, ${tsq(q)}, ${HEADLINE_OPTS})`
+        : sql<string | null>`null`,
+    })
+    .from(prompts)
+    .where(and(...conditions))
+    .orderBy(rank ? desc(rank) : desc(prompts.updatedAt))
+    .limit(limit)
+
+  return rows.map((r) => ({
+    id: r.id,
+    entityType: "prompt",
+    title: r.title,
+    snippet: r.snippet,
+    url: `/prompts?prompt=${r.id}`,
+    resourceType: null,
+    color: null,
+    createdAt: r.createdAt.toISOString(),
+  }))
+}
+
 export async function search(
   userId: string,
   query: SearchQuery
@@ -420,7 +497,7 @@ export async function search(
       : [query.project]
   }
 
-  const [resourceHits, taskHits, projectHits, tagHits, habitHits] =
+  const [resourceHits, taskHits, projectHits, tagHits, habitHits, promptHits] =
     await Promise.all([
       wantsAll || query.type === "resource"
         ? searchResources(userId, query, projectIds, limit)
@@ -437,6 +514,9 @@ export async function search(
       wantsAll || query.type === "habit"
         ? searchHabits(userId, query, limit)
         : Promise.resolve([]),
+      wantsAll || query.type === "prompt"
+        ? searchPrompts(userId, query, projectIds, limit)
+        : Promise.resolve([]),
     ])
 
   return {
@@ -445,5 +525,6 @@ export async function search(
     projects: projectHits,
     tags: tagHits,
     habits: habitHits,
+    prompts: promptHits,
   }
 }

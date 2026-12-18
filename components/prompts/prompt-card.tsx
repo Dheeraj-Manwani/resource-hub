@@ -3,6 +3,7 @@
 import {
   CheckIcon,
   CopyIcon,
+  FolderInputIcon,
   PencilIcon,
   TextCursorInputIcon,
   Trash2Icon,
@@ -27,12 +28,20 @@ export function PromptCard({
   onEdit,
   onFill,
   onDelete,
+  onMove,
+  onDragStart,
+  location,
 }: {
   prompt: PromptDto
   onEdit: () => void
   /** Opens the throwaway "Fill in & copy" editor; saves nothing. */
   onFill: () => void
   onDelete: () => void
+  /** The library offers moving between folders, by button or by dragging. */
+  onMove?: () => void
+  onDragStart?: (event: React.DragEvent) => void
+  /** Where the prompt is filed, when that isn't obvious from the view. */
+  location?: string
 }) {
   const [copied, setCopied] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -63,6 +72,8 @@ export function PromptCard({
   return (
     <div
       onClick={onCardClick}
+      draggable={!!onDragStart}
+      onDragStart={onDragStart}
       className={cn(
         "group relative flex h-44 min-w-0 cursor-pointer flex-col gap-2 rounded-2xl border border-border bg-surface p-4 transition-colors hover:border-border-strong hover:bg-surface-raised",
         copied &&
@@ -85,6 +96,16 @@ export function PromptCard({
           >
             <PencilIcon />
           </Button>
+          {onMove ? (
+            <Button
+              variant="ghost"
+              size="icon-xs"
+              aria-label={`Move ${prompt.title} to folder`}
+              onClick={onMove}
+            >
+              <FolderInputIcon />
+            </Button>
+          ) : null}
           <Button
             variant="ghost"
             size="icon-xs"
@@ -95,6 +116,10 @@ export function PromptCard({
           </Button>
         </div>
       </div>
+
+      {location ? (
+        <p className="-mt-1.5 truncate text-[11px] text-subtle">{location}</p>
+      ) : null}
 
       <pre className="min-h-0 flex-1 overflow-hidden [mask-image:linear-gradient(#000_60%,transparent)] font-mono text-xs leading-relaxed break-words whitespace-pre-wrap text-text-muted">
         {prompt.body.slice(0, PREVIEW_CHARS)}

@@ -7,6 +7,7 @@ import {
   SearchIcon,
   TagIcon,
   SproutIcon,
+  TerminalIcon,
   type LucideIcon,
 } from "lucide-react"
 
@@ -19,6 +20,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/habits", label: "Habits", icon: SproutIcon },
   { href: "/calendar", label: "Calendar", icon: CalendarDaysIcon },
   { href: "/docs", label: "Docs", icon: NotebookPenIcon },
+  { href: "/prompts", label: "Prompts", icon: TerminalIcon },
   { href: "/search", label: "Search", icon: SearchIcon },
   { href: "/tags", label: "Tags", icon: TagIcon },
 ]

@@ -15,6 +15,7 @@ import {
   ExternalLinkIcon,
   PencilIcon,
   SproutIcon,
+  TerminalIcon,
 } from "lucide-react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useMemo, useState } from "react"
@@ -54,6 +55,7 @@ const ENTITY_SECTIONS = [
   { key: "projects" as const, label: "Projects", icon: FolderIcon },
   { key: "tags" as const, label: "Tags", icon: TagIcon },
   { key: "habits" as const, label: "Habits and entries", icon: SproutIcon },
+  { key: "prompts" as const, label: "Prompts", icon: TerminalIcon },
 ]
 
 export function SearchView() {
@@ -75,10 +77,7 @@ export function SearchView() {
   const query = useMemo(
     () => ({
       q: q.trim() || undefined,
-      type:
-        type === ALL
-          ? undefined
-          : (type as "resource" | "task" | "project" | "tag" | "habit"),
+      type: type === ALL ? undefined : (type as SearchHit["entityType"]),
       resourceType:
         resourceType === ALL ? undefined : (resourceType as ResourceType),
       tag: tag === ALL ? undefined : tag,
@@ -99,7 +98,8 @@ export function SearchView() {
       data.tasks.length +
       data.projects.length +
       data.tags.length +
-      data.habits.length
+      data.habits.length +
+      data.prompts.length
     : 0
 
   function onSelect(hit: SearchHit) {
@@ -108,6 +108,7 @@ export function SearchView() {
     else if (hit.entityType === "project") router.push(`/projects/${hit.id}`)
     else if (hit.entityType === "habit")
       router.push(hit.url ?? `/habits?h=${hit.id}`)
+    else if (hit.entityType === "prompt") router.push(hit.url!)
     else router.push("/tags")
   }
 
@@ -116,7 +117,7 @@ export function SearchView() {
       <PageHeader
         title="Search"
         actions={<CreationActions />}
-        description="Across resources, tasks, projects, tags and habits, including habit notes."
+        description="Across resources, tasks, projects, tags, prompts and habits, including habit notes."
       />
 
       <div className="mb-4 flex items-center gap-2 rounded-lg border border-border bg-surface px-3">
@@ -147,7 +148,8 @@ export function SearchView() {
           value={type}
           onValueChange={(v) => {
             setType(v ?? ALL)
-            if (v === "habit") {
+            // Habits and prompts have none of these to filter on.
+            if (v === "habit" || v === "prompt") {
               setTag(ALL)
               setResourceType(ALL)
               setFavorite(false)
@@ -170,6 +172,7 @@ export function SearchView() {
                       project: "Projects",
                       tag: "Tags",
                       habit: "Habits",
+                      prompt: "Prompts",
                     }[v]
               }
             </SelectValue>
@@ -181,6 +184,7 @@ export function SearchView() {
             <SelectItem value="project">Projects</SelectItem>
             <SelectItem value="tag">Tags</SelectItem>
             <SelectItem value="habit">Habits</SelectItem>
+            <SelectItem value="prompt">Prompts</SelectItem>
           </SelectContent>
         </Select>
 
@@ -216,7 +220,7 @@ export function SearchView() {
           </Select>
         ) : null}
 
-        {type !== "habit" && (
+        {type !== "habit" && type !== "prompt" && (
           <Select value={tag} onValueChange={(v) => setTag(v ?? ALL)}>
             <SelectTrigger
               size="sm"
@@ -242,7 +246,7 @@ export function SearchView() {
           </Select>
         )}
 
-        {type !== "habit" && (
+        {type !== "habit" && type !== "prompt" && (
           <ToggleGroup
             value={[
               ...(favorite ? ["favorite"] : []),
@@ -286,7 +290,7 @@ export function SearchView() {
       {search.isError && !data ? null : !enabled ? (
         <EmptyState
           icon={SearchIcon}
-          title="Search resources, tasks, projects, tags and habits"
+          title="Search resources, tasks, projects, tags, prompts and habits"
           description="Type a query or set a filter above. Matches on title, notes, description and extracted text are highlighted; typos are tolerated."
         />
       ) : total === 0 && search.isSuccess && !isFetching ? (
@@ -332,7 +336,9 @@ export function SearchView() {
                                         ? `/tasks?t=${hit.id}`
                                         : hit.entityType === "habit"
                                           ? (hit.url ?? "/habits")
-                                          : "/tags"
+                                          : hit.entityType === "prompt"
+                                            ? hit.url!
+                                            : "/tags"
                                 }
                                 target="_blank"
                                 rel="noopener noreferrer"

@@ -1,32 +1,19 @@
 "use client"
 
 import { PlusIcon, SearchIcon, TerminalIcon } from "lucide-react"
-import { useEffect, useMemo, useState } from "react"
+import { useMemo, useState } from "react"
 
-import { ConfirmDialog } from "@/components/confirm-dialog"
 import { EmptyState } from "@/components/empty-state"
 import { PromptCard } from "@/components/prompts/prompt-card"
-import {
-  PromptDialog,
-  type PromptDialogState,
-} from "@/components/prompts/prompt-dialog"
-import { PromptFillDialog } from "@/components/prompts/prompt-fill-dialog"
+import { usePromptEditor } from "@/components/prompts/use-prompt-editor"
 import { QueryFeedback } from "@/components/query-feedback"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
-import {
-  useCreatePrompt,
-  useDeletePrompt,
-  usePrompts,
-  useUpdatePrompt,
-} from "@/hooks/queries/prompts"
-import type { PromptDto } from "@/lib/prompts/dto"
+import { usePrompts } from "@/hooks/queries/prompts"
 
+import { AddExistingPromptsDialog } from "./add-existing-prompts-dialog"
 import { ProjectScopeFilter } from "./project-tab-toolbar"
-
-const EDITABLE =
-  "input,textarea,select,[contenteditable]:not([contenteditable=false])"
 
 /** Project page's "Prompts" tab. Copy and search run in the browser; the
  * server is only involved to load the list, create, save an edit, or delete. */
@@ -41,28 +28,13 @@ export function ProjectPromptsTab({
 }) {
   const query = usePrompts({ projectId, includeDescendants })
   const { data: prompts = [], isPending } = query
-  const create = useCreatePrompt()
-  const update = useUpdatePrompt()
-  const remove = useDeletePrompt()
-  const [dialog, setDialog] = useState<PromptDialogState>(null)
-  const [deleting, setDeleting] = useState<PromptDto | null>(null)
-  const [filling, setFilling] = useState<PromptDto | null>(null)
+  const editor = usePromptEditor({
+    projectId,
+    deleteDescription:
+      "It moves to Trash and disappears from your prompt library too. You can restore it later.",
+  })
   const [search, setSearch] = useState("")
-
-  // Ctrl+V anywhere on the tab (outside a field or dialog) opens the New prompt
-  // modal with the clipboard text already in it. Nothing is saved until Create.
-  useEffect(() => {
-    function onPaste(event: ClipboardEvent) {
-      if ((event.target as HTMLElement | null)?.closest(EDITABLE)) return
-      if (document.querySelector('[role="dialog"]')) return
-      const text = event.clipboardData?.getData("text/plain")
-      if (!text?.trim()) return
-      event.preventDefault()
-      setDialog({ mode: "create", body: text })
-    }
-    document.addEventListener("paste", onPaste)
-    return () => document.removeEventListener("paste", onPaste)
-  }, [])
+  const [adding, setAdding] = useState(false)
 
   const shown = useMemo(() => {
     const needle = search.trim().toLowerCase()
@@ -72,32 +44,6 @@ export function ProjectPromptsTab({
         )
       : prompts
   }, [prompts, search])
-
-  function handleSubmit(
-    state: NonNullable<PromptDialogState>,
-    value: { title: string; body: string }
-  ) {
-    setDialog(null)
-    if (state.mode === "create") {
-      create.mutate({
-        clientId: crypto.randomUUID(),
-        projectId,
-        title: value.title,
-        body: value.body,
-      })
-      return
-    }
-    // Saving with no changes sends nothing.
-    const { prompt } = state
-    if (value.body === prompt.body && value.title.trim() === prompt.title)
-      return
-    update.mutate({
-      id: prompt.id,
-      projectId: prompt.projectId,
-      title: value.title,
-      body: value.body,
-    })
-  }
 
   return (
     <div>
@@ -121,9 +67,13 @@ export function ProjectPromptsTab({
         />
         <Button
           size="sm"
+          variant="outline"
           className="ml-auto"
-          onClick={() => setDialog({ mode: "create", body: "" })}
+          onClick={() => setAdding(true)}
         >
+          Add existing
+        </Button>
+        <Button size="sm" onClick={editor.openCreate}>
           <PlusIcon />
           New prompt
         </Button>
@@ -147,10 +97,7 @@ export function ProjectPromptsTab({
             </>
           }
         >
-          <Button
-            size="sm"
-            onClick={() => setDialog({ mode: "create", body: "" })}
-          >
+          <Button size="sm" onClick={editor.openCreate}>
             <PlusIcon />
             New prompt
           </Button>
@@ -165,39 +112,19 @@ export function ProjectPromptsTab({
             <PromptCard
               key={prompt.id}
               prompt={prompt}
-              onEdit={() => setDialog({ mode: "edit", prompt })}
-              onFill={() => setFilling(prompt)}
-              onDelete={() => setDeleting(prompt)}
+              onEdit={() => editor.openEdit(prompt)}
+              onFill={() => editor.openFill(prompt)}
+              onDelete={() => editor.askDelete(prompt)}
             />
           ))}
         </div>
       )}
 
-      <PromptDialog
-        state={dialog}
-        onClose={() => setDialog(null)}
-        onSubmit={handleSubmit}
-        onDelete={(prompt) => {
-          setDialog(null)
-          setDeleting(prompt)
-        }}
-      />
-
-      <PromptFillDialog prompt={filling} onClose={() => setFilling(null)} />
-
-      <ConfirmDialog
-        open={!!deleting}
-        onOpenChange={(open) => !open && setDeleting(null)}
-        title={`Delete "${deleting?.title ?? ""}"?`}
-        description="This prompt will move to Trash. You can restore it later."
-        confirmLabel="Delete"
-        onConfirm={async () => {
-          if (!deleting) return
-          await remove.mutateAsync({
-            id: deleting.id,
-            projectId: deleting.projectId,
-          })
-        }}
+      {editor.dialogs}
+      <AddExistingPromptsDialog
+        projectId={projectId}
+        open={adding}
+        onOpenChange={setAdding}
       />
     </div>
   )

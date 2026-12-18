@@ -134,6 +134,13 @@
       "when": 1797490480357,
       "tag": "0018_prompts",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797585040833,
+      "tag": "0019_prompt_folders",
+      "breakpoints": true
     }
   ]
 }

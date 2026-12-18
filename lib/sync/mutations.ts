@@ -99,6 +99,9 @@ const operations = {
     safeRetry: true,
   },
   "quick-note.delete": { label: "Moving doc to Trash", entity: "quick-note" },
+  "prompt-folder.create": { label: "Creating folder", entity: "prompt" },
+  "prompt-folder.update": { label: "Saving folder", entity: "prompt" },
+  "prompt-folder.delete": { label: "Deleting folder", entity: "prompt" },
   "prompt.create": { label: "Creating prompt", entity: "prompt" },
   "prompt.update": {
     label: "Saving prompt",

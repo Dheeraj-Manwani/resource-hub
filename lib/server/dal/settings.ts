@@ -4,6 +4,7 @@ import { eq } from "drizzle-orm"
 import { randomBytes } from "node:crypto"
 
 import { db } from "@/lib/db"
+import type { NavLayout } from "@/lib/nav-layout"
 import { userSettings } from "@/lib/db/schema"
 import {
   readOverviewConfiguration,
@@ -21,6 +22,7 @@ export type SettingsDto = {
   hasSeenOnboarding: boolean
   pinnedProjectIds: string[] | null
   overviewConfiguration: OverviewConfiguration | null
+  navLayout: NavLayout | null
 }
 
 export async function getSettings(userId: string): Promise<SettingsDto> {
@@ -38,6 +40,7 @@ export async function getSettings(userId: string): Promise<SettingsDto> {
       icsToken: row.icsToken,
       hasSeenOnboarding: row.hasSeenOnboarding,
       pinnedProjectIds: row.pinnedProjectIds,
+      navLayout: row.navLayout,
       overviewConfiguration:
         row.overviewConfiguration === null
           ? null
@@ -54,6 +57,7 @@ export async function getSettings(userId: string): Promise<SettingsDto> {
     hasSeenOnboarding: false,
     pinnedProjectIds: null,
     overviewConfiguration: null,
+    navLayout: null,
   }
 }
 

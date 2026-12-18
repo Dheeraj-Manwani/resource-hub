@@ -10,7 +10,7 @@ import { TasksSmartFiltersSection } from "@/components/tasks/smart-filters-sideb
 import { Logo } from "@/components/logo"
 import { cn } from "@/lib/utils"
 
-import { NAV_ITEMS } from "./nav-config"
+import { MainNav } from "./main-nav"
 import { SyncStatus } from "./sync-status"
 
 export function SidebarContent({
@@ -33,44 +33,7 @@ export function SidebarContent({
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-        <nav aria-label="Main" className="px-2 pt-2">
-          <ul className="flex flex-col gap-0.5">
-            {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
-              const active = isActive(href)
-              return (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    onClick={onNavigate}
-                    aria-current={active ? "page" : undefined}
-                    data-tour={`tour-nav-${href.slice(1)}`}
-                    className={cn(
-                      "group relative flex h-10 items-center md:h-8 gap-3 rounded-lg px-3 text-sm text-text-muted transition-colors hover:bg-white/[0.04] hover:text-foreground",
-                      active &&
-                        "bg-surface-raised text-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] hover:bg-surface-raised"
-                    )}
-                  >
-                    {active ? (
-                      <span
-                        aria-hidden
-                        className="absolute top-2 bottom-2 left-0 w-0.5 rounded-full bg-brand"
-                      />
-                    ) : null}
-                    <Icon
-                      className={cn(
-                        "size-4",
-                        active
-                          ? "text-foreground"
-                          : "text-subtle group-hover:text-text-muted"
-                      )}
-                    />
-                    {label}
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-        </nav>
+        <MainNav onNavigate={onNavigate} />
 
         <Suspense fallback={null}>
           <TasksSmartFiltersSection />
@@ -86,7 +49,7 @@ export function SidebarContent({
             onClick={onNavigate}
             aria-current={isActive("/trash") ? "page" : undefined}
             className={cn(
-              "flex h-10 items-center gap-3 rounded-lg px-3 md:h-8 text-sm text-text-muted transition-colors hover:bg-white/[0.04] hover:text-foreground",
+              "flex h-10 items-center gap-3 rounded-lg px-3 text-sm text-text-muted transition-colors hover:bg-white/[0.04] hover:text-foreground md:h-8",
               isActive("/trash") && "bg-surface-raised text-foreground"
             )}
           >
@@ -98,7 +61,7 @@ export function SidebarContent({
             onClick={onNavigate}
             aria-current={isActive("/settings") ? "page" : undefined}
             className={cn(
-              "flex h-10 items-center gap-3 rounded-lg px-3 md:h-8 text-sm text-text-muted transition-colors hover:bg-white/[0.04] hover:text-foreground",
+              "flex h-10 items-center gap-3 rounded-lg px-3 text-sm text-text-muted transition-colors hover:bg-white/[0.04] hover:text-foreground md:h-8",
               isActive("/settings") && "bg-surface-raised text-foreground"
             )}
           >

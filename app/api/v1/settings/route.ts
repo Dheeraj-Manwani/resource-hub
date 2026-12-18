@@ -25,6 +25,12 @@ const patchSchema = z
     hasSeenOnboarding: z.boolean(),
     pinnedProjectIds: z.array(z.uuid()).max(5000).nullable(),
     overviewConfiguration: overviewConfigurationSchema.nullable(),
+    navLayout: z
+      .object({
+        order: z.array(z.string().max(40)).max(30),
+        more: z.array(z.string().max(40)).max(30),
+      })
+      .nullable(),
   })
   .partial()
   .strict()

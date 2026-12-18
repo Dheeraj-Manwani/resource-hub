@@ -8,6 +8,7 @@ export const searchEntityTypes = [
   "project",
   "tag",
   "habit",
+  "prompt",
 ] as const
 
 const boolParam = z.enum(["true", "false"]).transform((v) => v === "true")

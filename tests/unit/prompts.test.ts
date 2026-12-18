@@ -67,8 +67,8 @@ describe("prompt validation", () => {
     ).toBe(false)
   })
 
-  it("requires a project on create and a UUID for it", () => {
-    expect(createPromptSchema.safeParse({ body: "x" }).success).toBe(false)
+  it("treats the project as optional, but it must be a UUID", () => {
+    expect(createPromptSchema.safeParse({ body: "x" }).success).toBe(true)
     expect(
       createPromptSchema.safeParse({ projectId: "nope", body: "x" }).success
     ).toBe(false)
