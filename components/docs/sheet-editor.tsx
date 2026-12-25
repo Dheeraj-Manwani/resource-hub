@@ -20,6 +20,7 @@ import "@univerjs/preset-sheets-filter/lib/index.css"
 import "@univerjs/preset-sheets-sort/lib/index.css"
 import "@univerjs/preset-sheets-data-validation/lib/index.css"
 import type { DocumentTheme } from "./document-theme-toggle"
+import { addLinkButtons } from "./sheet-link-buttons"
 
 export default function SheetEditor({
   initial,
@@ -66,6 +67,8 @@ export default function SheetEditor({
     })
     setDarkMode.current = (dark) => univerAPI.toggleDarkMode(dark)
     const workbook = univerAPI.createWorkbook(initial)
+    // The sheet services only exist once a workbook has been created.
+    const linkButtons = addLinkButtons(univer, host)
     if (initial.name === "Job tracker" && !initial.resources?.length) {
       const status = univerAPI
         .newDataValidation()
@@ -95,6 +98,7 @@ export default function SheetEditor({
       setDarkMode.current = null
       clearTimeout(timer)
       subscription.dispose()
+      linkButtons.dispose()
       host.remove()
       queueMicrotask(() => univer.dispose())
     }

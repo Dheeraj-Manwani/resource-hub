@@ -12,8 +12,9 @@ import {
 } from "lucide-react"
 import { useEffect, useState } from "react"
 import { LoadingState } from "@/components/query-feedback"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { api } from "@/lib/api-client"
+import { findLink } from "@/lib/docs/links"
 import {
   displayTitle,
   formatBytes,
@@ -104,15 +105,39 @@ function SpreadsheetPreview({ sheets }: { sheets: PreviewSheet[] }) {
                   </th>
                   {Array.from(
                     { length: Math.min(sheet.columnCount, 50) },
-                    (_, c) => (
-                      <td
-                        key={c}
-                        title={row[c] ?? ""}
-                        className="max-w-80 min-w-32 truncate border-r border-b border-border px-3 py-2 whitespace-pre"
-                      >
-                        {row[c] ?? ""}
-                      </td>
-                    )
+                    (_, c) => {
+                      const text = row[c] ?? ""
+                      const link = sheet.links?.[`${r},${c}`] ?? findLink(text)
+                      return (
+                        <td
+                          key={c}
+                          title={text}
+                          className="min-w-32 border-r border-b border-border px-3 py-2"
+                        >
+                          <div className="flex max-w-80 items-center justify-between gap-2">
+                            <span className="min-w-0 truncate whitespace-pre">
+                              {text}
+                            </span>
+                            {link ? (
+                              <a
+                                href={link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                title={link}
+                                aria-label={`Open link in ${columnLabel(c)}${r + 1}`}
+                                className={buttonVariants({
+                                  variant: "outline",
+                                  size: "xs",
+                                })}
+                              >
+                                Open
+                                <ExternalLinkIcon />
+                              </a>
+                            ) : null}
+                          </div>
+                        </td>
+                      )
+                    }
                   )}
                 </tr>
               ))}

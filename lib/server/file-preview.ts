@@ -1,6 +1,7 @@
 import "server-only"
 
 import sanitizeHtml from "sanitize-html"
+import { excelCellText, formulaLink, isWebLink } from "@/lib/docs/links"
 import {
   fileExtension,
   filePreviewKind,
@@ -184,6 +185,7 @@ export async function parseFilePreview(
       const rowCount = sheet.rowCount,
         columnCount = sheet.columnCount
       let clipped = false
+      const links: Record<string, string> = {}
       const rows = Array.from(
         { length: Math.min(rowCount, MAX_ROWS) },
         (_, r) =>
@@ -193,7 +195,10 @@ export async function parseFilePreview(
             const value =
               cell.value instanceof Date
                 ? cell.value.toISOString().slice(0, 10)
-                : cell.text
+                : excelCellText(cell)
+            const link =
+              cell.hyperlink || formulaLink(cell.formula || undefined)
+            if (link && isWebLink(link)) links[`${r},${c}`] = link
             if (value.length > 2000) clipped = true
             return value.slice(0, 2000)
           })
@@ -201,6 +206,7 @@ export async function parseFilePreview(
       return {
         name: sheet.name,
         rows,
+        links,
         rowCount,
         columnCount,
         truncated: clipped || rowCount > MAX_ROWS || columnCount > MAX_COLUMNS,

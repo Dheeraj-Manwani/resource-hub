@@ -89,6 +89,8 @@ export const FILE_PREVIEW_LABELS: Record<FilePreviewKind, string> = {
 export type PreviewSheet = {
   name: string
   rows: string[][]
+  /** Addresses hidden behind cell text, keyed by "row,column". */
+  links?: Record<string, string>
   rowCount: number
   columnCount: number
   truncated: boolean

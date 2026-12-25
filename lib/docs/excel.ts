@@ -5,6 +5,7 @@ import type {
   IWorksheetData,
   IStyleData,
 } from "@univerjs/presets"
+import { excelCellText, hiddenLink, isWebLink, withHiddenLink } from "./links"
 import { createWorkbook, workbookSchema } from "./workbook"
 
 /** Deliberately bounded interchange for ordinary trackers, not lossless Office conversion. */
@@ -46,7 +47,9 @@ export async function importExcel(
           typeof value === "string"
         )
           data.v = value
-        else data.v = cell.text
+        else data.v = excelCellText(cell)
+        if (cell.hyperlink && isWebLink(cell.hyperlink))
+          data.custom = withHiddenLink(cell.hyperlink, String(data.v ?? ""))
         const style: IStyleData = {}
         if (cell.font?.bold) style.bl = 1
         if (cell.font?.italic) style.it = 1
@@ -99,7 +102,11 @@ export async function exportExcel(
                 ? data.v
                 : undefined,
           }
-        else cell.value = data.p?.body?.dataStream?.trimEnd() ?? data.v ?? null
+        else {
+          const value = data.p?.body?.dataStream?.trimEnd() ?? data.v ?? null
+          const hyperlink = hiddenLink(data)
+          cell.value = hyperlink ? { text: String(value), hyperlink } : value
+        }
         const style =
           typeof data.s === "string" ? snapshot.styles?.[data.s] : data.s
         if (style) {
